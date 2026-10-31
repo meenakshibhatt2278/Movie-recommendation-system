@@ -1,0 +1,265 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0b0b12;
+    --card: #171724;
+    --primary: #8b5cf6;
+    --accent: #a78bfa;
+    --text: #ffffff;
+    --muted: #a1a1aa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.navbar {
+    background: rgba(11, 11, 18, 0.96);
+    padding: 15px 0;
+    border-bottom: 1px solid #252535;
+}
+
+.navbar-brand {
+    color: var(--primary) !important;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.nav-link {
+    color: #d4d4d8 !important;
+    margin: 0 8px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent) !important;
+}
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background:
+        linear-gradient(90deg, #0b0b12 10%, rgba(11,11,18,.85) 50%, rgba(11,11,18,.2)),
+        linear-gradient(0deg, #0b0b12, transparent),
+        url('https://image.tmdb.org/t/p/original/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: 800;
+    max-width: 650px;
+}
+
+.hero p {
+    color: #d4d4d8;
+    max-width: 550px;
+    line-height: 1.8;
+}
+
+.section-title {
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.section-title span {
+    color: var(--primary);
+}
+
+.btn-primary {
+    background: var(--primary) !important;
+    border: 1px solid var(--primary) !important;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: #7041d8 !important;
+    border-color: #7041d8 !important;
+}
+
+.btn-outline-light {
+    border-radius: 8px;
+}
+
+.search-box,
+.form-control,
+.form-select {
+    background: #171724 !important;
+    color: white !important;
+    border: 1px solid #343449 !important;
+    border-radius: 8px;
+    padding: 11px 14px;
+}
+
+.form-control::placeholder {
+    color: #888899;
+}
+
+.form-select option {
+    background: #171724;
+    color: white;
+}
+
+.movie-card {
+    background: var(--card);
+    border: 1px solid #252535;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.18);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.movie-card .card-body {
+    padding: 16px;
+}
+
+.movie-card h5 {
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+}
+
+.movie-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.rating {
+    color: #facc15;
+    font-weight: 600;
+}
+
+.genre-badge {
+    display: inline-block;
+    background: #25213a;
+    color: var(--accent);
+    padding: 7px 15px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.genre-badge:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.recommendation-banner {
+    background: linear-gradient(120deg, #26164c, #171724);
+    border: 1px solid #44316d;
+    border-radius: 15px;
+    padding: 35px;
+}
+
+.filter-box {
+    background: var(--card);
+    border: 1px solid #29293b;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.movie-details {
+    padding: 55px 0;
+}
+
+.movie-poster {
+    width: 100%;
+    max-width: 330px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+}
+
+.movie-info h1 {
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.movie-info p {
+    color: #c4c4ce;
+    line-height: 1.8;
+}
+
+.detail-label {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.watchlist-empty {
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.watchlist-empty i {
+    font-size: 65px;
+    color: var(--primary);
+}
+
+footer {
+    background: #101019;
+    border-top: 1px solid #252535;
+    padding: 25px 0;
+    margin-top: 70px;
+    color: var(--muted);
+    text-align: center;
+}
+
+footer a {
+    color: var(--accent);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 380px;
+        padding: 45px 5%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .movie-card img {
+        height: 240px;
+    }
+
+    .movie-info h1 {
+        font-size: 30px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+}

@@ -1,0 +1,1167 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Explore Movies | CineMatch</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0b12;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #11111b;
+            padding: 18px 0;
+            border-bottom: 1px solid #252536;
+        }
+
+        .navbar-brand {
+            font-size: 27px;
+            font-weight: 800;
+            color: #a78bfa !important;
+        }
+
+        .navbar-brand span {
+            color: white;
+        }
+
+        .nav-link {
+            color: #c4c4d0 !important;
+            margin: 0 10px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #a78bfa !important;
+        }
+
+        .login-btn {
+            background: #8b5cf6;
+            color: white;
+            padding: 9px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .login-btn:hover {
+            background: #7542df;
+            color: white;
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            padding: 55px 0 30px;
+        }
+
+        .page-header h1 {
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        .page-header h1 span {
+            color: #a78bfa;
+        }
+
+        .page-header p {
+            color: #9999aa;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        /* SEARCH BAR */
+
+        .search-box {
+            background: #171724;
+            border: 1px solid #302d40;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+        }
+
+        .search-box i {
+            color: #a78bfa;
+            font-size: 20px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 10px;
+            width: 100%;
+        }
+
+        .search-box input::placeholder {
+            color: #858595;
+        }
+
+        .search-btn {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 23px;
+        }
+
+        /* FILTER SECTION */
+
+        .filter-section {
+            background: #14141f;
+            border: 1px solid #29293a;
+            border-radius: 12px;
+            padding: 23px;
+            margin-top: 25px;
+        }
+
+        .filter-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            color: #b6b6c4;
+        }
+
+        .form-select {
+            background-color: #20202e;
+            color: white;
+            border: 1px solid #39394b;
+            font-size: 13px;
+            padding: 11px;
+        }
+
+        .form-select:focus {
+            background-color: #20202e;
+            color: white;
+            border-color: #8b5cf6;
+            box-shadow: none;
+        }
+
+        .form-select option {
+            background: #20202e;
+            color: white;
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px solid #8b5cf6;
+            color: #c4b5fd;
+            border-radius: 7px;
+            padding: 10px 18px;
+            font-size: 12px;
+            margin-top: 22px;
+        }
+
+        .reset-btn:hover {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        /* MOVIE SECTION */
+
+        .movie-section {
+            padding: 40px 0 60px;
+        }
+
+        .section-heading {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .movie-count {
+            color: #9999aa;
+            font-size: 13px;
+        }
+
+        /* MOVIE CARDS */
+
+        .movie-card {
+            background: #171724;
+            border: 1px solid #29293a;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-7px);
+            border-color: #8b5cf6;
+            box-shadow: 0 10px 25px rgba(139,92,246,0.12);
+        }
+
+        .poster {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .poster img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .movie-card:hover .poster img {
+            transform: scale(1.06);
+        }
+
+        .rating {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0,0,0,0.85);
+            color: #facc15;
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .watch-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            cursor: pointer;
+        }
+
+        .watch-btn:hover {
+            background: #8b5cf6;
+        }
+
+        .movie-info {
+            padding: 16px;
+        }
+
+        .movie-info h5 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .movie-meta {
+            color: #9999aa;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .genre {
+            display: inline-block;
+            background: #29243a;
+            color: #c4b5fd;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 10px;
+            margin-right: 4px;
+        }
+
+        .details-btn {
+            display: block;
+            text-align: center;
+            background: #29203e;
+            border: 1px solid #554078;
+            color: #c4b5fd;
+            padding: 9px;
+            border-radius: 7px;
+            font-size: 12px;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .details-btn:hover {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        /* EMPTY STATE */
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 60px 15px;
+            color: #aaa;
+        }
+
+        .no-results i {
+            font-size: 45px;
+            color: #8b5cf6;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #11111b;
+            border-top: 1px solid #29293a;
+            padding: 35px 0;
+        }
+
+        footer p {
+            color: #9292a5;
+            font-size: 12px;
+        }
+
+        footer a {
+            color: #a78bfa;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 768px) {
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .poster img {
+                height: 240px;
+            }
+
+            .filter-section {
+                padding: 17px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="index.html">
+            <i class="bi bi-camera-reels-fill"></i>
+            Cine<span>Match</span>
+        </a>
+
+        <button class="navbar-toggler bg-light" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="explore.html">Explore Movies</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="recommendations.html">Recommendations</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="watchlist.html">My Watchlist</a>
+                </li>
+
+            </ul>
+
+            <a href="#" class="login-btn">
+                <i class="bi bi-person-circle"></i> Login
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- PAGE HEADER -->
+
+<section class="page-header">
+
+    <div class="container">
+
+        <h1>
+            Explore <span>Movies</span>
+        </h1>
+
+        <p>
+            Discover thousands of movies and find your next favourite.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH SECTION -->
+
+<section class="container">
+
+    <div class="search-box">
+
+        <i class="bi bi-search"></i>
+
+        <input type="text"
+               id="searchInput"
+               placeholder="Search by movie name...">
+
+        <button class="search-btn" onclick="filterMovies()">
+            Search
+        </button>
+
+    </div>
+
+
+    <!-- FILTERS -->
+
+    <div class="filter-section">
+
+        <h5 class="filter-title">
+            <i class="bi bi-sliders"></i>
+            Filter Movies
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-3">
+
+                <label class="form-label">Genre</label>
+
+                <select class="form-select" id="genreFilter">
+
+                    <option value="all">All Genres</option>
+                    <option value="action">Action</option>
+                    <option value="comedy">Comedy</option>
+                    <option value="drama">Drama</option>
+                    <option value="sci-fi">Sci-Fi</option>
+                    <option value="thriller">Thriller</option>
+                    <option value="romance">Romance</option>
+                    <option value="horror">Horror</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label class="form-label">Release Year</label>
+
+                <select class="form-select" id="yearFilter">
+
+                    <option value="all">All Years</option>
+                    <option value="2023">2023</option>
+                    <option value="2020">2020</option>
+                    <option value="2014">2014</option>
+                    <option value="2010">2010</option>
+                    <option value="2008">2008</option>
+                    <option value="2000">2000</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label class="form-label">Minimum Rating</label>
+
+                <select class="form-select" id="ratingFilter">
+
+                    <option value="0">All Ratings</option>
+                    <option value="9">9+ Rating</option>
+                    <option value="8">8+ Rating</option>
+                    <option value="7">7+ Rating</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label class="form-label">Sort By</label>
+
+                <select class="form-select" id="sortFilter">
+
+                    <option value="default">Default</option>
+                    <option value="high">Highest Rated</option>
+                    <option value="low">Lowest Rated</option>
+                    <option value="new">Newest First</option>
+                    <option value="old">Oldest First</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <button class="reset-btn" onclick="resetFilters()">
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Reset Filters
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- MOVIES SECTION -->
+
+<section class="movie-section">
+
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h3 class="section-heading">
+                    All Movies
+                </h3>
+
+                <p class="movie-count" id="movieCount">
+                    Showing 8 movies
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="row g-4" id="movieContainer">
+
+
+            <!-- MOVIE 1 -->
+
+            <div class="col-6 col-md-4 col-lg-3 movie-item"
+                 data-name="inception"
+                 data-genre="sci-fi action"
+                 data-year="2010"
+                 data-rating="8.8">
+
+                <div class="movie-card">
+
+                    <div class="poster">
+
+                        <img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg"
+                             alt="Inception">
+
+                        <span class="rating">
+                            <i class="bi bi-star-fill"></i> 8.8
+                        </span>
+
+                        <button class="watch-btn" onclick="addWatchlist('Inception')">
+                            <i class="bi bi-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="movie-info">
+
+                        <h5>Inception</h5>
+
+                        <p class="movie-meta">2010 • 148 min</p>
+
+                        <span class="genre">Sci-Fi</span>
+                        <span class="genre">Action</span>
+
+                        <a href="movie-details.html" class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOVIE 2 -->
+
+            <div class="col-6 col-md-4 col-lg-3 movie-item"
+                 data-name="interstellar"
+                 data-genre="sci-fi drama"
+                 data-year="2014"
+                 data-rating="8.7">
+
+                <div class="movie-card">
+
+                    <div class="poster">
+
+                        <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+                             alt="Interstellar">
+
+                        <span class="rating">
+                            <i class="bi bi-star-fill"></i> 8.7
+                        </span>
+
+                        <button class="watch-btn" onclick="addWatchlist('Interstellar')">
+                            <i class="bi bi-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="movie-info">
+
+                        <h5>Interstellar</h5>
+
+                        <p class="movie-meta">2014 • 169 min</p>
+
+                        <span class="genre">Sci-Fi</span>
+                        <span class="genre">Drama</span>
+
+                        <a href="movie-details.html" class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOVIE 3 -->
+
+            <div class="col-6 col-md-4 col-lg-3 movie-item"
+                 data-name="the dark knight"
+                 data-genre="action thriller"
+                 data-year="2008"
+                 data-rating="9.0">
+
+                <div class="movie-card">
+
+                    <div class="poster">
+
+                        <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+                             alt="The Dark Knight">
+
+                        <span class="rating">
+                            <i class="bi bi-star-fill"></i> 9.0
+                        </span>
+
+                        <button class="watch-btn" onclick="addWatchlist('The Dark Knight')">
+                            <i class="bi bi-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="movie-info">
+
+                        <h5>The Dark Knight</h5>
+
+                        <p class="movie-meta">2008 • 152 min</p>
+
+                        <span class="genre">Action</span>
+                        <span class="genre">Thriller</span>
+
+                        <a href="movie-details.html" class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOVIE 4 -->
+
+            <div class="col-6 col-md-4 col-lg-3 movie-item"
+                 data-name="oppenheimer"
+                 data-genre="drama"
+                 data-year="2023"
+                 data-rating="8.3">
+
+                <div class="movie-card">
+
+                    <div class="poster">
+
+                        <img src="https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg"
+                             alt="Oppenheimer">
+
+                        <span class="rating">
+                            <i class="bi bi-star-fill"></i> 8.3
+                        </span>
+
+                        <button class="watch-btn" onclick="addWatchlist('Oppenheimer')">
+                            <i class="bi bi-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="movie-info">
+
+                        <h5>Oppenheimer</h5>
+
+                        <p class="movie-meta">2023 • 180 min</p>
+
+                        <span class="genre">Drama</span>
+
+                        <a href="movie-details.html" class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOVIE 5 -->
+
+            <div class="col-6 col-md-4 col-lg-3 movie-item"
+                 data-name="the avengers"
+                 data-genre="action sci-fi"
+                 data-year="2012"
+                 data-rating="8.0">
+
+                <div class="movie-card">
+
+                    <div class="poster">
+
+                        <img src="https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg"
+                             alt="The Avengers">
+
+                        <span class="rating">
+                            <i class="bi bi-star-fill"></i> 8.0
+                        </span>
+
+                        <button class="watch-btn" onclick="addWatchlist('The Avengers')">
+                            <i class="bi bi-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="movie-info">
+
+                        <h5>The Avengers</h5>
+
+                        <p class="movie-meta">2012 • 143 min</p>
+
+                        <span class="genre">Action</span>
+                        <span class="genre">Sci-Fi</span>
+
+                        <a href="movie-details.html" class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOVIE 6 -->
+
+            <div class="col-6 col-md-4 col-lg-3 movie-item"
+                 data-name="the notebook"
+                 data-genre="romance drama"
+                 data-year="2004"
+                 data-rating="7.8">
+
+                <div class="movie-card">
+
+                    <div class="poster">
+
+                        <img src="https://image.tmdb.org/t/p/w500/rNzQyW4f8B8cQeg7Dgj3n6e6a7n.jpg"
+                             alt="The Notebook">
+
+                        <span class="rating">
+                            <i class="bi bi-star-fill"></i> 7.8
+                        </span>
+
+                        <button class="watch-btn" onclick="addWatchlist('The Notebook')">
+                            <i class="bi bi-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="movie-info">
+
+                        <h5>The Notebook</h5>
+
+                        <p class="movie-meta">2004 • 123 min</p>
+
+                        <span class="genre">Romance</span>
+                        <span class="genre">Drama</span>
+
+                        <a href="movie-details.html" class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOVIE 7 -->
+
+            <div class="col-6 col-md-4 col-lg-3 movie-item"
+                 data-name="joker"
+                 data-genre="drama thriller"
+                 data-year="2019"
+                 data-rating="8.4">
+
+                <div class="movie-card">
+
+                    <div class="poster">
+
+                        <img src="https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg"
+                             alt="Joker">
+
+                        <span class="rating">
+                            <i class="bi bi-star-fill"></i> 8.4
+                        </span>
+
+                        <button class="watch-btn" onclick="addWatchlist('Joker')">
+                            <i class="bi bi-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="movie-info">
+
+                        <h5>Joker</h5>
+
+                        <p class="movie-meta">2019 • 122 min</p>
+
+                        <span class="genre">Drama</span>
+                        <span class="genre">Thriller</span>
+
+                        <a href="movie-details.html" class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOVIE 8 -->
+
+            <div class="col-6 col-md-4 col-lg-3 movie-item"
+                 data-name="titanic"
+                 data-genre="romance drama"
+                 data-year="1997"
+                 data-rating="7.9">
+
+                <div class="movie-card">
+
+                    <div class="poster">
+
+                        <img src="https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg"
+                             alt="Titanic">
+
+                        <span class="rating">
+                            <i class="bi bi-star-fill"></i> 7.9
+                        </span>
+
+                        <button class="watch-btn" onclick="addWatchlist('Titanic')">
+                            <i class="bi bi-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="movie-info">
+
+                        <h5>Titanic</h5>
+
+                        <p class="movie-meta">1997 • 194 min</p>
+
+                        <span class="genre">Romance</span>
+                        <span class="genre">Drama</span>
+
+                        <a href="movie-details.html" class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NO RESULTS -->
+
+        <div class="no-results" id="noResults">
+
+            <i class="bi bi-film"></i>
+
+            <h4 class="mt-3">No Movies Found</h4>
+
+            <p>Try changing your search or filters.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+
+                <h4 class="navbar-brand">
+                    <i class="bi bi-camera-reels-fill"></i>
+                    Cine<span>Match</span>
+                </h4>
+
+                <p>
+                    Discover movies that match your taste.
+                    Your personal movie discovery platform.
+                </p>
+
+            </div>
+
+            <div class="col-md-6 text-md-end">
+
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="watchlist.html">Watchlist</a>
+
+            </div>
+
+        </div>
+
+        <hr style="border-color:#343444;">
+
+        <p class="text-center mb-0">
+            © 2026 CineMatch. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    const searchInput = document.getElementById("searchInput");
+    const genreFilter = document.getElementById("genreFilter");
+    const yearFilter = document.getElementById("yearFilter");
+    const ratingFilter = document.getElementById("ratingFilter");
+    const sortFilter = document.getElementById("sortFilter");
+
+    const movieItems = document.querySelectorAll(".movie-item");
+
+
+    function filterMovies() {
+
+        let searchValue = searchInput.value.toLowerCase().trim();
+        let selectedGenre = genreFilter.value;
+        let selectedYear = yearFilter.value;
+        let selectedRating = Number(ratingFilter.value);
+
+        let visibleMovies = [];
+
+        movieItems.forEach(movie => {
+
+            let name = movie.dataset.name;
+            let genres = movie.dataset.genre.split(" ");
+            let year = movie.dataset.year;
+            let rating = Number(movie.dataset.rating);
+
+            let matchesSearch = name.includes(searchValue);
+
+            let matchesGenre =
+                selectedGenre === "all" ||
+                genres.includes(selectedGenre);
+
+            let matchesYear =
+                selectedYear === "all" ||
+                year === selectedYear;
+
+            let matchesRating = rating >= selectedRating;
+
+            if (matchesSearch && matchesGenre && matchesYear && matchesRating) {
+
+                movie.style.display = "";
+
+                visibleMovies.push(movie);
+
+            } else {
+
+                movie.style.display = "none";
+
+            }
+
+        });
+
+
+        // SORT MOVIES
+
+        if (sortFilter.value !== "default") {
+
+            visibleMovies.sort((a, b) => {
+
+                let ratingA = Number(a.dataset.rating);
+                let ratingB = Number(b.dataset.rating);
+
+                let yearA = Number(a.dataset.year);
+                let yearB = Number(b.dataset.year);
+
+                switch(sortFilter.value) {
+
+                    case "high":
+                        return ratingB - ratingA;
+
+                    case "low":
+                        return ratingA - ratingB;
+
+                    case "new":
+                        return yearB - yearA;
+
+                    case "old":
+                        return yearA - yearB;
+
+                }
+
+            });
+
+            const container = document.getElementById("movieContainer");
+
+            visibleMovies.forEach(movie => {
+                container.appendChild(movie);
+            });
+
+        }
+
+
+        // UPDATE COUNT
+
+        document.getElementById("movieCount").innerText =
+            "Showing " + visibleMovies.length + " movies";
+
+
+        // NO RESULTS
+
+        document.getElementById("noResults").style.display =
+            visibleMovies.length === 0 ? "block" : "none";
+
+    }
+
+
+    // FILTER EVENTS
+
+    searchInput.addEventListener("input", filterMovies);
+    genreFilter.addEventListener("change", filterMovies);
+    yearFilter.addEventListener("change", filterMovies);
+    ratingFilter.addEventListener("change", filterMovies);
+    sortFilter.addEventListener("change", filterMovies);
+
+
+    // RESET FILTERS
+
+    function resetFilters() {
+
+        searchInput.value = "";
+        genreFilter.value = "all";
+        yearFilter.value = "all";
+        ratingFilter.value = "0";
+        sortFilter.value = "default";
+
+        filterMovies();
+
+    }
+
+
+    // WATCHLIST
+
+    function addWatchlist(movieName) {
+
+        let watchlist =
+            JSON.parse(localStorage.getItem("watchlist")) || [];
+
+        if (!watchlist.includes(movieName)) {
+
+            watchlist.push(movieName);
+
+            localStorage.setItem(
+                "watchlist",
+                JSON.stringify(watchlist)
+            );
+
+            alert(movieName + " added to your watchlist!");
+
+        } else {
+
+            alert("Movie already exists in your watchlist!");
+
+        }
+
+    }
+
+</script>
+
+
+<!-- BOOTSTRAP JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+```

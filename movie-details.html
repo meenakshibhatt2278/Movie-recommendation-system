@@ -1,0 +1,938 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Details | CineMatch</title>
+
+    <!-- Bootstrap -->
+     <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0b12;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #11111b;
+            padding: 18px 0;
+            border-bottom: 1px solid #252536;
+        }
+
+        .navbar-brand {
+            font-size: 27px;
+            font-weight: 800;
+            color: #a78bfa !important;
+        }
+
+        .navbar-brand span {
+            color: white;
+        }
+
+        .nav-link {
+            color: #c4c4d0 !important;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #a78bfa !important;
+        }
+
+        .login-btn {
+            background: #8b5cf6;
+            color: white;
+            padding: 9px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* MOVIE HERO */
+
+        .movie-hero {
+            min-height: 560px;
+            background:
+                linear-gradient(90deg, #0b0b12 5%, rgba(11,11,18,0.9) 45%, rgba(11,11,18,0.3) 100%),
+                linear-gradient(0deg, #0b0b12, transparent 60%),
+                url('https://image.tmdb.org/t/p/original/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg')
+                center/cover no-repeat;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .movie-content {
+            padding: 70px 0;
+        }
+
+        .movie-poster {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 13px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.6);
+        }
+
+        .movie-title {
+            font-size: clamp(35px, 5vw, 52px);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .movie-tag {
+            display: inline-block;
+            background: rgba(139,92,246,0.2);
+            border: 1px solid #6845a8;
+            color: #c4b5fd;
+            padding: 7px 14px;
+            border-radius: 25px;
+            font-size: 11px;
+            margin-bottom: 18px;
+        }
+
+        .movie-meta {
+            color: #c4c4d0;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .movie-rating {
+            color: #facc15;
+            font-weight: 600;
+            font-size: 17px;
+        }
+
+        .movie-overview {
+            color: #c4c4d0;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 650px;
+            margin-top: 22px;
+        }
+
+        .genre-badge {
+            display: inline-block;
+            background: #29243a;
+            color: #c4b5fd;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 11px;
+            margin-right: 7px;
+            margin-top: 12px;
+        }
+
+        .primary-btn {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 13px 23px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 13px;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            background: #7542df;
+            color: white;
+        }
+
+        .secondary-btn {
+            background: transparent;
+            border: 1px solid #77718b;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 13px;
+            margin-left: 10px;
+        }
+
+        .secondary-btn:hover {
+            background: white;
+            color: #111;
+        }
+
+        /* COMMON SECTIONS */
+
+        .section {
+            padding: 50px 0;
+        }
+
+        .section-title {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .section-subtitle {
+            color: #9999aa;
+            font-size: 13px;
+            margin-top: -15px;
+            margin-bottom: 28px;
+        }
+
+        /* DETAILS BOX */
+
+        .details-box {
+            background: #171724;
+            border: 1px solid #29293a;
+            border-radius: 12px;
+            padding: 25px;
+            height: 100%;
+        }
+
+        .detail-item {
+            margin-bottom: 20px;
+        }
+
+        .detail-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-item small {
+            color: #9999aa;
+            font-size: 11px;
+        }
+
+        .detail-item h6 {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* CAST CARDS */
+
+        .cast-card {
+            background: #171724;
+            border: 1px solid #29293a;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .cast-card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+        }
+
+        .cast-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .cast-info {
+            padding: 12px;
+        }
+
+        .cast-info h6 {
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .cast-info p {
+            color: #9999aa;
+            font-size: 10px;
+            margin: 0;
+        }
+
+        /* SIMILAR MOVIES */
+
+        .movie-card {
+            background: #171724;
+            border: 1px solid #29293a;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-6px);
+            border-color: #8b5cf6;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .similar-info {
+            padding: 15px;
+        }
+
+        .similar-info h6 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .similar-info p {
+            font-size: 11px;
+            color: #9999aa;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #11111b;
+            border-top: 1px solid #29293a;
+            padding: 35px 0;
+            margin-top: 35px;
+        }
+
+        footer p {
+            color: #9292a5;
+            font-size: 12px;
+        }
+
+        footer a {
+            color: #a78bfa;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 13px;
+        }
+
+        @media(max-width:768px) {
+
+            .movie-hero {
+                background-position: center;
+            }
+
+            .movie-content {
+                padding: 45px 0;
+            }
+
+            .movie-poster {
+                max-width: 190px;
+                margin-bottom: 30px;
+            }
+
+            .movie-title {
+                font-size: 35px;
+            }
+
+            .movie-overview {
+                font-size: 13px;
+            }
+
+            .movie-card img {
+                height: 230px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="index.html">
+            <i class="bi bi-camera-reels-fill"></i>
+            Cine<span>Match</span>
+        </a>
+
+        <button class="navbar-toggler bg-light" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="explore.html">Explore Movies</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="recommendations.html">Recommendations</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="watchlist.html">My Watchlist</a>
+                </li>
+
+            </ul>
+
+            <a href="#" class="login-btn">
+                <i class="bi bi-person-circle"></i> Login
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- MOVIE HERO -->
+
+<section class="movie-hero">
+
+    <div class="container">
+
+        <div class="movie-content">
+
+            <div class="row align-items-center g-5">
+
+                <!-- POSTER -->
+
+                <div class="col-md-4 text-center">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg"
+                        alt="Inception Poster"
+                        class="movie-poster">
+
+                </div>
+
+
+                <!-- MOVIE INFORMATION -->
+
+                <div class="col-md-8">
+
+                    <span class="movie-tag">
+                        <i class="bi bi-stars"></i>
+                        FEATURED MOVIE
+                    </span>
+
+                    <h1 class="movie-title">
+                        Inception
+                    </h1>
+
+                    <div class="movie-meta">
+
+                        2010
+
+                        <span class="mx-2">•</span>
+
+                        2h 28min
+
+                        <span class="mx-2">•</span>
+
+                        English
+
+                    </div>
+
+
+                    <div class="movie-rating">
+
+                        <i class="bi bi-star-fill"></i>
+
+                        8.8 / 10
+
+                        <span class="text-secondary ms-2"
+                              style="font-size:11px;">
+                            IMDb Rating
+                        </span>
+
+                    </div>
+
+
+                    <!-- GENRES -->
+
+                    <div class="mt-3">
+
+                        <span class="genre-badge">Action</span>
+
+                        <span class="genre-badge">Sci-Fi</span>
+
+                        <span class="genre-badge">Adventure</span>
+
+                        <span class="genre-badge">Thriller</span>
+
+                    </div>
+
+
+                    <!-- OVERVIEW -->
+
+                    <p class="movie-overview">
+
+                        A skilled thief who steals secrets through dream-sharing
+                        technology is given a challenging task: plant an idea
+                        into someone's mind. His journey takes him through
+                        multiple layers of dreams where reality becomes uncertain.
+
+                    </p>
+
+
+                    <!-- BUTTONS -->
+
+                    <button class="primary-btn"
+                            onclick="addWatchlist('Inception')">
+
+                        <i class="bi bi-heart"></i>
+
+                        Add to Watchlist
+
+                    </button>
+
+                    <a href="explore.html" class="secondary-btn">
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Back to Movies
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MOVIE INFORMATION -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            <i class="bi bi-info-circle" style="color:#a78bfa;"></i>
+            Movie Information
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="details-box">
+
+                    <div class="detail-item">
+
+                        <small>Director</small>
+
+                        <h6>Christopher Nolan</h6>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <small>Release Date</small>
+
+                        <h6>July 16, 2010</h6>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <small>Runtime</small>
+
+                        <h6>148 Minutes</h6>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <small>Language</small>
+
+                        <h6>English</h6>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-8">
+
+                <div class="details-box">
+
+                    <h5 class="mb-4">
+                        About the Movie
+                    </h5>
+
+                    <p style="color:#b8b8c7;font-size:13px;line-height:2;">
+
+                        Inception is a science fiction thriller directed by
+                        Christopher Nolan. The movie explores the concept of
+                        dreams, subconscious minds and reality.
+
+                        <br><br>
+
+                        The story follows Dom Cobb, a professional who enters
+                        people's dreams to extract valuable information.
+                        His most challenging mission is to implant an idea
+                        instead of stealing one.
+
+                        <br><br>
+
+                        With an engaging storyline, brilliant cinematography
+                        and mind-bending concepts, Inception is a memorable
+                        cinematic experience.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CAST SECTION -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            <i class="bi bi-people-fill" style="color:#a78bfa;"></i>
+            Top Cast
+        </h2>
+
+        <p class="section-subtitle">
+            Meet the talented actors behind this movie.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-6 col-md-3">
+
+                <div class="cast-card">
+
+                    <img src="https://image.tmdb.org/t/p/w500/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg"
+                         alt="Leonardo DiCaprio">
+
+                    <div class="cast-info">
+
+                        <h6>Leonardo DiCaprio</h6>
+
+                        <p>Dom Cobb</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <div class="cast-card">
+
+                    <img src="https://image.tmdb.org/t/p/w500/euDPyqLnuwaWMHajcU3oZ9uZezR.jpg"
+                         alt="Joseph Gordon-Levitt">
+
+                    <div class="cast-info">
+
+                        <h6>Joseph Gordon-Levitt</h6>
+
+                        <p>Arthur</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <div class="cast-card">
+
+                    <img src="https://image.tmdb.org/t/p/w500/4U9G4YwTlIEbAymBaseltS38eT0.jpg"
+                         alt="Elliot Page">
+
+                    <div class="cast-info">
+
+                        <h6>Elliot Page</h6>
+
+                        <p>Ariadne</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <div class="cast-card">
+
+                    <img src="https://image.tmdb.org/t/p/w500/7fC6J4zJqQ8tZ4cVQ8xJ3h9cVfN.jpg"
+                         alt="Tom Hardy">
+
+                    <div class="cast-info">
+
+                        <h6>Tom Hardy</h6>
+
+                        <p>Eames</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SIMILAR MOVIES -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            <i class="bi bi-stars" style="color:#a78bfa;"></i>
+            You May Also Like
+        </h2>
+
+        <p class="section-subtitle">
+            Discover more movies you might enjoy.
+        </p>
+
+
+        <div class="row g-4">
+
+
+            <!-- INTERSTELLAR -->
+
+            <div class="col-6 col-md-3">
+
+                <div class="movie-card">
+
+                    <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+                         alt="Interstellar">
+
+                    <div class="similar-info">
+
+                        <h6>Interstellar</h6>
+
+                        <p>2014 • ⭐ 8.7</p>
+
+                        <a href="movie-details.html"
+                           class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DARK KNIGHT -->
+
+            <div class="col-6 col-md-3">
+
+                <div class="movie-card">
+
+                    <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+                         alt="The Dark Knight">
+
+                    <div class="similar-info">
+
+                        <h6>The Dark Knight</h6>
+
+                        <p>2008 • ⭐ 9.0</p>
+
+                        <a href="movie-details.html"
+                           class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SHUTTER ISLAND -->
+
+            <div class="col-6 col-md-3">
+
+                <div class="movie-card">
+
+                    <img src="https://image.tmdb.org/t/p/w500/4GDy0PHYX3VRXUtwK5ysFbg3kEx.jpg"
+                         alt="Shutter Island">
+
+                    <div class="similar-info">
+
+                        <h6>Shutter Island</h6>
+
+                        <p>2010 • ⭐ 8.2</p>
+
+                        <a href="movie-details.html"
+                           class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- THE PRESTIGE -->
+
+            <div class="col-6 col-md-3">
+
+                <div class="movie-card">
+
+                    <img src="https://image.tmdb.org/t/p/w500/5MXyQfz8xUP3dIFPTubhTsbFY6N.jpg"
+                         alt="The Prestige">
+
+                    <div class="similar-info">
+
+                        <h6>The Prestige</h6>
+
+                        <p>2006 • ⭐ 8.5</p>
+
+                        <a href="movie-details.html"
+                           class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+
+                <h4 class="navbar-brand">
+                    <i class="bi bi-camera-reels-fill"></i>
+                    Cine<span>Match</span>
+                </h4>
+
+                <p>
+                    Discover movies that match your taste.
+                    Your personal movie discovery platform.
+                </p>
+
+            </div>
+
+            <div class="col-md-6 text-md-end">
+
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="watchlist.html">Watchlist</a>
+
+            </div>
+
+        </div>
+
+        <hr style="border-color:#343444;">
+
+        <p class="text-center mb-0">
+            © 2026 CineMatch. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    function addWatchlist(movieName) {
+
+        let watchlist =
+            JSON.parse(localStorage.getItem("watchlist")) || [];
+
+        if (!watchlist.includes(movieName)) {
+
+            watchlist.push(movieName);
+
+            localStorage.setItem(
+                "watchlist",
+                JSON.stringify(watchlist)
+            );
+
+            alert(movieName + " added to your watchlist!");
+
+        } else {
+
+            alert("Movie already exists in your watchlist!");
+
+        }
+
+    }
+
+</script>
+
+
+<!-- BOOTSTRAP JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+```
