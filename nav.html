@@ -1,0 +1,44 @@
+<header>
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu d-none">
+
+    <nav class="d-flex flex-column gap-3">
+
+      <a href="#integrations" onclick="closeMobileMenu()"
+         class="py-1 nav-link-custom">
+        Integrations
+      </a>
+
+      <!-- Recommendations added -->
+      <a href="#recommendations" onclick="closeMobileMenu()"
+         class="py-1 nav-link-custom">
+        Recommendations
+      </a>
+
+      <a href="#enterprise" onclick="closeMobileMenu()"
+         class="py-1 nav-link-custom">
+        Enterprise
+      </a>
+
+    </nav>
+
+    <div class="mt-4 d-flex flex-column gap-2 pt-3 border-top">
+
+      <button class="btn btn-outline-secondary"
+              onclick="closeMobileMenu(); openTrackModal()">
+        🔍 Track Ticket
+      </button>
+
+      <button class="btn btn-primary"
+              onclick="closeMobileMenu(); openSubmitModal()">
+        Submit a Complaint
+      </button>
+
+      <button class="btn btn-dark"
+              onclick="closeMobileMenu(); openDemoModal()">
+        Request Demo →
+      </button>
+
+    </div>
+  </div>
+</header>

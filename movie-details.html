@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,16 +7,28 @@
     <title>Movie Details | CineMatch</title>
 
     <!-- Bootstrap -->
-     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+
+        :root {
+            --bg: #0a1224;
+            --surface: #151f33;
+            --surface-2: #1b2740;
+            --border: #1f2e4d;
+            --text: #f1f5f9;
+            --muted: #8b99b3;
+            --green: #34d399;
+            --green-bg: rgba(16, 185, 129, 0.18);
+            --star: #fbbf24;
+        }
 
         * {
             margin: 0;
@@ -26,56 +37,81 @@
         }
 
         body {
-            background: #0b0b12;
-            color: white;
-            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            padding-left: 86px;
         }
 
-        /* NAVBAR */
+        /* SIDEBAR NAV */
 
-        .navbar {
-            background: #11111b;
-            padding: 18px 0;
-            border-bottom: 1px solid #252536;
+        .sidebar {
+            position: fixed; top: 0; left: 0; bottom: 0;
+            width: 86px;
+            background: #070e1c;
+            border-right: 1px solid var(--border);
+            display: flex; flex-direction: column; align-items: center;
+            padding: 16px 0 20px;
+            z-index: 1000;
         }
 
-        .navbar-brand {
-            font-size: 27px;
-            font-weight: 800;
-            color: #a78bfa !important;
-        }
-
-        .navbar-brand span {
-            color: white;
-        }
-
-        .nav-link {
-            color: #c4c4d0 !important;
-            margin: 0 10px;
-            font-size: 14px;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: #a78bfa !important;
-        }
-
-        .login-btn {
-            background: #8b5cf6;
-            color: white;
-            padding: 9px 22px;
-            border-radius: 8px;
+        .sidebar-avatar {
+            width: 46px; height: 46px; border-radius: 50%;
+            background: #fb7185; color: #fff;
+            display: grid; place-items: center;
+            font-weight: 700; font-size: 18px;
             text-decoration: none;
-            font-size: 14px;
+            margin-bottom: 26px;
         }
+
+        .sidebar-nav { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+        .side-link {
+            width: 48px; height: 48px;
+            display: grid; place-items: center;
+            border-radius: 12px;
+            color: var(--muted);
+            font-size: 22px;
+            text-decoration: none;
+            position: relative;
+            transition: background .2s, color .2s;
+        }
+
+        .side-link:hover { background: var(--surface); color: var(--text); }
+        .side-link.active { color: #fff; }
+
+        .side-link.active::before {
+            content: ""; position: absolute; left: -19px; top: 12px; bottom: 12px;
+            width: 3px; border-radius: 0 3px 3px 0; background: #fff;
+        }
+
+        .side-link::after {
+            content: attr(data-label);
+            position: absolute; left: 62px; top: 50%; transform: translateY(-50%);
+            background: var(--surface-2); color: var(--text);
+            font-size: 12px; padding: 5px 10px; border-radius: 6px;
+            white-space: nowrap; opacity: 0; pointer-events: none;
+            transition: opacity .15s;
+        }
+
+        .side-link:hover::after { opacity: 1; }
+        .sidebar-bottom { margin-top: auto; }
+
+        .clock {
+            position: absolute; top: 26px; right: 40px; z-index: 5;
+            color: rgba(255,255,255,.5); font-size: 16px;
+        }
+
+        .brand { font-size: 20px; font-weight: 700; color: var(--text); }
+        .brand i, .brand span { color: var(--green); }
 
         /* MOVIE HERO */
 
         .movie-hero {
             min-height: 560px;
             background:
-                linear-gradient(90deg, #0b0b12 5%, rgba(11,11,18,0.9) 45%, rgba(11,11,18,0.3) 100%),
-                linear-gradient(0deg, #0b0b12, transparent 60%),
+                linear-gradient(90deg, #0a1224 5%, rgba(10,18,36,0.9) 45%, rgba(10,18,36,0.3) 100%),
+                linear-gradient(0deg, #0a1224, transparent 60%),
                 url('https://image.tmdb.org/t/p/original/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg')
                 center/cover no-repeat;
 
@@ -90,108 +126,117 @@
         .movie-poster {
             width: 100%;
             max-width: 280px;
-            border-radius: 13px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
             box-shadow: 0 15px 45px rgba(0,0,0,0.6);
         }
 
         .movie-title {
             font-size: clamp(35px, 5vw, 52px);
-            font-weight: 800;
+            font-weight: 700;
             margin-bottom: 15px;
         }
 
         .movie-tag {
             display: inline-block;
-            background: rgba(139,92,246,0.2);
-            border: 1px solid #6845a8;
-            color: #c4b5fd;
-            padding: 7px 14px;
-            border-radius: 25px;
-            font-size: 11px;
+            background: var(--green-bg);
+            border: 1px solid rgba(52, 211, 153, .35);
+            color: var(--green);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
             margin-bottom: 18px;
         }
 
         .movie-meta {
-            color: #c4c4d0;
-            font-size: 13px;
+            color: var(--muted);
+            font-size: 15px;
             margin-bottom: 18px;
         }
 
         .movie-rating {
-            color: #facc15;
+            color: var(--star);
             font-weight: 600;
             font-size: 17px;
         }
 
         .movie-overview {
-            color: #c4c4d0;
-            font-size: 14px;
-            line-height: 1.9;
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.8;
             max-width: 650px;
             margin-top: 22px;
         }
 
         .genre-badge {
             display: inline-block;
-            background: #29243a;
-            color: #c4b5fd;
-            padding: 7px 14px;
-            border-radius: 6px;
-            font-size: 11px;
+            background: var(--surface);
+            color: #cbd5e1;
+            padding: 6px 14px;
+            border-radius: 7px;
+            font-size: 13px;
             margin-right: 7px;
             margin-top: 12px;
         }
 
         .primary-btn {
-            background: #8b5cf6;
-            color: white;
+            background: #fff;
+            color: #0a1224;
             border: none;
-            padding: 13px 23px;
-            border-radius: 8px;
+            padding: 12px 22px;
+            border-radius: 10px;
             text-decoration: none;
             display: inline-block;
-            font-size: 13px;
+            font-size: 14px;
+            font-weight: 600;
             margin-top: 25px;
             cursor: pointer;
+            transition: background .2s;
         }
 
         .primary-btn:hover {
-            background: #7542df;
-            color: white;
+            background: #e2e8f0;
+            color: #0a1224;
         }
 
         .secondary-btn {
-            background: transparent;
-            border: 1px solid #77718b;
-            color: white;
-            padding: 12px 22px;
-            border-radius: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 22px;
+            border-radius: 10px;
             text-decoration: none;
             display: inline-block;
-            font-size: 13px;
+            font-size: 14px;
             margin-left: 10px;
+            transition: background .2s;
         }
 
         .secondary-btn:hover {
-            background: white;
-            color: #111;
+            background: var(--surface-2);
+            color: var(--text);
         }
 
         /* COMMON SECTIONS */
 
         .section {
-            padding: 50px 0;
+            padding: 46px 0;
         }
 
         .section-title {
-            font-size: 25px;
+            font-size: 24px;
             font-weight: 700;
             margin-bottom: 25px;
         }
 
+        .section-title i {
+            color: var(--green) !important;
+        }
+
         .section-subtitle {
-            color: #9999aa;
-            font-size: 13px;
+            color: var(--muted);
+            font-size: 15px;
             margin-top: -15px;
             margin-bottom: 28px;
         }
@@ -199,11 +244,15 @@
         /* DETAILS BOX */
 
         .details-box {
-            background: #171724;
-            border: 1px solid #29293a;
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 12px;
             padding: 25px;
             height: 100%;
+        }
+
+        .details-box p {
+            color: #b6c2d6 !important;
         }
 
         .detail-item {
@@ -215,110 +264,158 @@
         }
 
         .detail-item small {
-            color: #9999aa;
-            font-size: 11px;
+            color: var(--muted);
+            font-size: 13px;
         }
 
         .detail-item h6 {
-            font-size: 14px;
+            font-size: 15px;
+            font-weight: 600;
             margin-top: 5px;
         }
 
         /* CAST CARDS */
 
         .cast-card {
-            background: #171724;
-            border: 1px solid #29293a;
-            border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
             overflow: hidden;
             height: 100%;
-            transition: 0.3s;
+            transition: border-color .2s, transform .2s;
         }
 
         .cast-card:hover {
-            transform: translateY(-5px);
-            border-color: #8b5cf6;
+            transform: translateY(-4px);
+            border-color: #3b82f6;
         }
 
         .cast-card img {
             width: 100%;
-            height: 190px;
+            height: 220px;
             object-fit: cover;
+            background: var(--surface-2);
+            color: var(--muted);
+            font-size: 12px;
         }
 
         .cast-info {
-            padding: 12px;
+            padding: 12px 14px;
         }
 
         .cast-info h6 {
-            font-size: 12px;
-            margin-bottom: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
         }
 
         .cast-info p {
-            color: #9999aa;
-            font-size: 10px;
+            color: var(--muted);
+            font-size: 13px;
             margin: 0;
         }
 
         /* SIMILAR MOVIES */
 
         .movie-card {
-            background: #171724;
-            border: 1px solid #29293a;
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 12px;
             overflow: hidden;
             height: 100%;
-            transition: 0.3s;
+            transition: border-color .2s, transform .2s;
         }
 
         .movie-card:hover {
-            transform: translateY(-6px);
-            border-color: #8b5cf6;
+            transform: translateY(-4px);
+            border-color: #3b82f6;
         }
 
         .movie-card img {
             width: 100%;
-            height: 280px;
+            aspect-ratio: 2 / 3;
             object-fit: cover;
+            display: block;
+            background: var(--surface-2);
         }
 
         .similar-info {
-            padding: 15px;
+            padding: 14px 16px 16px;
         }
 
         .similar-info h6 {
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 600;
         }
 
         .similar-info p {
-            font-size: 11px;
-            color: #9999aa;
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .details-btn {
+            display: block;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 9px;
+            border-radius: 9px;
+            font-size: 13px;
+            text-decoration: none;
+            text-align: center;
+            transition: background .2s, color .2s;
+        }
+
+        .details-btn:hover {
+            background: #fff;
+            color: #0a1224;
         }
 
         /* FOOTER */
 
         footer {
-            background: #11111b;
-            border-top: 1px solid #29293a;
+            background: #080f1e;
+            border-top: 1px solid var(--border);
             padding: 35px 0;
             margin-top: 35px;
         }
 
         footer p {
-            color: #9292a5;
-            font-size: 12px;
-        }
-
-        footer a {
-            color: #a78bfa;
-            text-decoration: none;
-            margin-left: 15px;
+            color: var(--muted);
             font-size: 13px;
         }
 
+        footer a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: var(--text);
+        }
+
         @media(max-width:768px) {
+
+            body {
+                padding-left: 0;
+                padding-bottom: 68px;
+            }
+
+            .sidebar {
+                top: auto; width: 100%; height: 64px;
+                flex-direction: row; justify-content: space-around;
+                padding: 0 8px; border-right: 0; border-top: 1px solid var(--border);
+            }
+
+            .sidebar-avatar { display: none; }
+            .sidebar-nav { flex-direction: row; flex: unset; gap: 4px; width: 100%; justify-content: space-around; }
+            .sidebar-bottom { margin-top: 0; }
+            .side-link.active::before { left: 12px; right: 12px; top: -8px; bottom: auto; width: auto; height: 3px; border-radius: 0 0 3px 3px; }
+            .side-link::after { display: none; }
+            .clock { display: none; }
 
             .movie-hero {
                 background-position: center;
@@ -338,11 +435,7 @@
             }
 
             .movie-overview {
-                font-size: 13px;
-            }
-
-            .movie-card img {
-                height: 230px;
+                font-size: 14px;
             }
 
         }
@@ -353,55 +446,33 @@
 <body>
 
 
-<!-- NAVBAR -->
+<!-- SIDEBAR NAV -->
 
-<nav class="navbar navbar-expand-lg sticky-top">
+<aside class="sidebar">
 
-    <div class="container">
+    <a href="#" class="sidebar-avatar" title="Profile">T</a>
 
-        <a class="navbar-brand" href="index.html">
-            <i class="bi bi-camera-reels-fill"></i>
-            Cine<span>Match</span>
-        </a>
+    <nav class="sidebar-nav">
 
-        <button class="navbar-toggler bg-light" type="button"
-                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <a class="side-link" href="explore.html" data-label="Search" aria-label="Search"><i class="bi bi-search"></i></a>
 
-            <span class="navbar-toggler-icon"></span>
+        <a class="side-link" href="index.html" data-label="Home" aria-label="Home"><i class="bi bi-house"></i></a>
 
-        </button>
+        <a class="side-link active" href="explore.html" data-label="Explore Movies" aria-label="Explore Movies"><i class="bi bi-film"></i></a>
 
-        <div class="collapse navbar-collapse" id="navbarMenu">
+        <a class="side-link" href="recommendations.html" data-label="Recommendations" aria-label="Recommendations"><i class="bi bi-compass"></i></a>
 
-            <ul class="navbar-nav mx-auto">
+        <a class="side-link" href="watchlist.html" data-label="My Watchlist" aria-label="My Watchlist"><i class="bi bi-bookmark"></i></a>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">Home</a>
-                </li>
+    </nav>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="explore.html">Explore Movies</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="recommendations.html">Recommendations</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="watchlist.html">My Watchlist</a>
-                </li>
-
-            </ul>
-
-            <a href="#" class="login-btn">
-                <i class="bi bi-person-circle"></i> Login
-            </a>
-
-        </div>
-
+    <div class="sidebar-bottom">
+        <a class="side-link" href="#" data-label="Login" aria-label="Login"><i class="bi bi-person-circle"></i></a>
     </div>
 
-</nav>
+</aside>
+
+<div class="clock" id="clock"></div>
 
 
 <!-- MOVIE HERO -->
@@ -500,7 +571,7 @@
                     <button class="primary-btn"
                             onclick="addWatchlist('Inception')">
 
-                        <i class="bi bi-heart"></i>
+                        <i class="bi bi-bookmark-plus"></i>
 
                         Add to Watchlist
 
@@ -865,7 +936,7 @@
 
             <div class="col-md-6">
 
-                <h4 class="navbar-brand">
+                <h4 class="brand">
                     <i class="bi bi-camera-reels-fill"></i>
                     Cine<span>Match</span>
                 </h4>
@@ -887,7 +958,7 @@
 
         </div>
 
-        <hr style="border-color:#343444;">
+        <hr style="border-color:#1f2e4d;">
 
         <p class="text-center mb-0">
             © 2026 CineMatch. All Rights Reserved.
@@ -926,6 +997,14 @@
 
     }
 
+    // Clock in the top-right corner (display only)
+    function tick() {
+        const el = document.getElementById("clock");
+        if (el) el.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+    tick();
+    setInterval(tick, 30000);
+
 </script>
 
 
@@ -935,4 +1014,3 @@
 
 </body>
 </html>
-```

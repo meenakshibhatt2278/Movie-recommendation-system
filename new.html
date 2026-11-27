@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineMatch - Discover Movies That Match Your Taste</title>
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet"/>
+<!-- Google Fonts: Inter & Poppins -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Poppins:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg-primary: #0B0F19;
+      --bg-secondary: #141A29;
+      --bg-card: #182032;
+      --accent-purple: #8B5CF6;
+      --accent-purple-glow: rgba(139, 92, 246, 0.4);
+      --accent-cyan: #22D3EE;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --card-radius: 14px;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Glassmorphism Classes */
+    .glass-nav {
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-glass);
+      transition: all 0.3s ease;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--card-radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Brand Logo */
+    .brand-logo {
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.5px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .brand-logo .logo-icon {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      padding: 6px 10px;
+      border-radius: 10px;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px var(--accent-purple-glow);
+    }
+    .brand-logo span.gradient-text {
+      background: linear-gradient(135deg, #fff 40%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Nav Links */
+    .nav-link {
+      color: #D1D5DB !important;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.9rem !important;
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent-cyan) !important;
+    }
+
+    /* Buttons */
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--accent-purple), #6D28D9);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px var(--accent-purple-glow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+      color: #fff;
+    }
+    .btn-outline-glow {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-outline-glow:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    /* Movie Card Standard */
+    .movie-card {
+      background: var(--bg-secondary);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .movie-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(139, 92, 246, 0.5);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(139, 92, 246, 0.25);
+    }
+    .poster-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2/3;
+      overflow: hidden;
+      background: #060911;
+    }
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .movie-card:hover .poster-wrap img {
+      transform: scale(1.08);
+    }
+    .poster-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 26, 41, 0.95) 0%, rgba(20, 26, 41, 0.4) 40%, transparent 100%);
+      opacity: 0.9;
+    }
+    .card-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+    .rating-badge {
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(6px);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #FBBF24;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid rgba(251, 191, 36, 0.2);
+    }
+    .match-badge {
+      background: rgba(16, 185, 129, 0.9);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+    }
+    .btn-fav {
+      background: rgba(11, 15, 25, 0.7);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border-glass);
+      color: #fff;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-fav:hover, .btn-fav.active {
+      color: #EF4444;
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #EF4444;
+      transform: scale(1.1);
+    }
+    .movie-info {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+    .movie-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .movie-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .genre-tag {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--accent-purple);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      font-weight: 500;
+    }
+
+    /* Hero Section */
+    .hero-container {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      background: radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.15), transparent 50%),
+                  radial-gradient(circle at 10% 80%, rgba(34, 211, 238, 0.1), transparent 40%),
+                  linear-gradient(to bottom, rgba(11, 15, 25, 0.7), var(--bg-primary)),
+                  url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: var(--accent-purple);
+      filter: blur(120px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    /* Genre Category Pill Card */
+    .genre-card {
+      background: linear-gradient(145deg, #182033, #111726);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .genre-card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(34, 211, 238, 0.15);
+    }
+    .genre-card i {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      display: block;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Page Navigation Tabs */
+    .page-tab-bar {
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-purple) transparent;
+    }
+    .page-tab-btn {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      color: #9CA3AF;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-right: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .page-tab-btn.active, .page-tab-btn:hover {
+      background: var(--accent-purple);
+      color: #fff;
+      border-color: var(--accent-purple);
+    }
+
+    /* Footer */
+    footer {
+      background: #070A11;
+      border-top: 1px solid var(--border-glass);
+      padding: 4rem 0 2rem;
+    }
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Page Switcher Container */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .page-view.active-page {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Filter Sidebar / Control */
+    .filter-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .form-select-dark, .form-control-dark {
+      background-color: #0E1320;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F3F4F6;
+      border-radius: 8px;
+      padding: 9px 14px;
+    }
+    .form-select-dark:focus, .form-control-dark:focus {
+      background-color: #0E1320;
+      border-color: var(--accent-purple);
+      box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.25);
+      color: #fff;
+    }
+
+    /* Watchlist Empty State */
+    .empty-state {
+      padding: 60px 20px;
+      text-align: center;
+      background: rgba(20, 26, 41, 0.5);
+      border: 2px dashed rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+    }
+
+    /* Toast Notification */
+    #liveToast {
+      background: #182032;
+      border: 1px solid var(--accent-purple);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+<!-- Top Multi-Page Simulator Notice Bar (College Project Demo Tool) -->
+<div class="bg-dark text-white py-1 px-3 border-bottom border-secondary d-flex align-items-center justify-content-between text-xs" style="font-size: 0.78rem; background: #060912 !important;">
+<div class="d-flex align-items-center gap-2">
+<span class="badge bg-purple" style="background:#8B5CF6;">CineMatch Multi-Page System</span>
+<span class="text-secondary d-none d-md-inline">Switch pages via navbar or quick-selector:</span>
+</div>
+<div class="page-tab-bar">
+<button class="page-tab-btn active" onclick="switchPage('home')">1. Home</button>
+<button class="page-tab-btn" onclick="switchPage('explore')">2. Explore</button>
+<button class="page-tab-btn" onclick="switchPage('details')">3. Details</button>
+<button class="page-tab-btn" onclick="switchPage('recs')">4. Recommendations</button>
+<button class="page-tab-btn" onclick="switchPage('watchlist')">5. Watchlist (<span id="watchCountBadge">3</span>)</button>
+<button class="page-tab-btn" onclick="switchPage('about')">6. About Us</button>
+<button class="page-tab-btn" onclick="switchPage('login')">7. Login</button>
+<button class="page-tab-btn" onclick="switchPage('register')">8. Register</button>
+</div>
+</div>
+<!-- Primary Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top glass-nav py-2">
+<div class="container">
+<a class="brand-logo" href="javascript:void(0)" onclick="switchPage('home')">
+<span class="logo-icon"><i class="bi bi-film"></i></span>
+<span class="gradient-text">Cine<span style="color:#8B5CF6">Match</span></span>
+</a>
+<!-- Mobile Hamburger -->
+<button aria-controls="cinematchNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler text-white border-0" data-bs-target="#cinematchNav" data-bs-toggle="collapse" type="button">
+<i class="bi bi-list fs-2 text-white"></i>
+</button>
+<div class="collapse navbar-collapse" id="cinematchNav">
+<ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+<li class="nav-item">
+<a class="nav-link active" id="nav-home" onclick="switchPage('home')">Home</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" id="nav-explore" onclick="switchPage('explore')">Explore Movies</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" id="nav-recs" onclick="switchPage('recs')">
+<i class="bi bi-magic me-1 text-info"></i>Recommendations
+            </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" id="nav-watchlist" onclick="switchPage('watchlist')">
+              Watchlist <span class="badge bg-danger rounded-pill ms-1" id="navWatchCount">3</span>
+</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" id="nav-about" onclick="switchPage('about')">About Us</a>
+</li>
+</ul>
+<div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+<button class="btn btn-outline-glow px-3 py-1 text-sm" onclick="switchPage('login')">
+<i class="bi bi-box-arrow-in-right me-1"></i>Login
+          </button>
+<button class="btn btn-gradient px-3 py-1 text-sm" onclick="switchPage('register')">
+            Sign Up
+          </button>
+</div>
+</div>
+</div>
+</nav>
+<!-- ========================================== -->
+<!-- PAGE 1: HOME PAGE (index.html)             -->
+<!-- ========================================== -->
+<div class="page-view active-page" id="page-home">
+<!-- Hero Section -->
+<header class="hero-container">
+<div class="container py-5 my-3 position-relative z-1">
+<div class="row align-items-center">
+<div class="col-lg-8">
+<span class="badge px-3 py-2 rounded-pill mb-3" style="background: rgba(139,92,246,0.2); border: 1px solid var(--accent-purple); color: var(--accent-cyan);">
+<i class="bi bi-stars me-1"></i> AI-Powered Movie Matching Engine
+            </span>
+<h1 class="display-4 fw-bold mb-3 text-white">
+              Discover Movies That <br/>
+<span style="background: linear-gradient(135deg, #8B5CF6, #22D3EE); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Match Your Taste.</span>
+</h1>
+<p class="lead text-light opacity-75 mb-4" style="max-width: 600px;">
+              Get personalized movie recommendations tailored to your mood, watch history, and favorite genres using our smart collaborative filtering system.
+            </p>
+<!-- Search Bar in Hero -->
+<div class="p-2 glass-card rounded-4 d-flex align-items-center gap-2 mb-4" style="max-width: 620px;">
+<i class="bi bi-search ms-3 fs-5 text-secondary"></i>
+<input class="form-control bg-transparent border-0 text-white shadow-none" id="heroSearchInput" placeholder="Search by movie title, actor, or genre (e.g. Inception, Sci-Fi)..." type="text"/>
+<button class="btn btn-gradient px-4" onclick="handleHeroSearch()">
+                Search
+              </button>
+</div>
+<div class="d-flex flex-wrap gap-3">
+<button class="btn btn-gradient btn-lg px-4" onclick="switchPage('explore')">
+<i class="bi bi-compass me-2"></i>Explore All Movies
+              </button>
+<button class="btn btn-outline-glow btn-lg px-4" onclick="switchPage('recs')">
+<i class="bi bi-sparkles me-2 text-cyan"></i>Personalized Picks
+              </button>
+</div>
+</div>
+<div class="col-lg-4 d-none d-lg-block">
+<!-- Featured Spotlight Card -->
+<div class="glass-card p-3 position-relative" style="transform: rotate(2deg);">
+<div class="d-flex align-items-center justify-content-between mb-2">
+<span class="badge bg-danger"><i class="bi bi-fire me-1"></i>#1 Trending Today</span>
+<span class="text-warning small"><i class="bi bi-star-fill me-1"></i>8.8/10 IMDb</span>
+</div>
+<img alt="Spotlight" class="img-fluid rounded-3 mb-2" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" style="aspect-ratio: 16/9; object-fit: cover;"/>
+<h5 class="fw-bold mb-1">Interstellar (2014)</h5>
+<p class="text-muted small mb-2">Sci-Fi, Adventure, Drama • 2h 49m</p>
+<div class="d-flex gap-2">
+<button class="btn btn-sm btn-gradient w-100" onclick="viewMovieDetails('Interstellar')">View Details</button>
+<button class="btn btn-sm btn-outline-glow" onclick="toggleWatchlist('Interstellar', this)"><i class="bi bi-bookmark-plus"></i></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Browse By Genre Section -->
+<section class="py-5" style="background: var(--bg-secondary);">
+<div class="container">
+<div class="d-flex align-items-center justify-content-between mb-4">
+<div>
+<h2 class="h3 fw-bold mb-1">Browse by Genre</h2>
+<p class="text-muted small mb-0">Explore our extensive library sorted by cinematic styles</p>
+</div>
+<button class="btn btn-sm btn-outline-glow" onclick="switchPage('explore')">View All</button>
+</div>
+<div class="row g-3">
+<div class="col-6 col-md-4 col-lg-2">
+<div class="genre-card" onclick="filterByGenreDirect('Action')">
+<i class="bi bi-lightning-charge"></i>
+<h6 class="fw-bold mb-0">Action</h6>
+<span class="text-muted" style="font-size: 0.75rem;">140+ Titles</span>
+</div>
+</div>
+<div class="col-6 col-md-4 col-lg-2">
+<div class="genre-card" onclick="filterByGenreDirect('Sci-Fi')">
+<i class="bi bi-rocket-takeoff"></i>
+<h6 class="fw-bold mb-0">Sci-Fi</h6>
+<span class="text-muted" style="font-size: 0.75rem;">95+ Titles</span>
+</div>
+</div>
+<div class="col-6 col-md-4 col-lg-2">
+<div class="genre-card" onclick="filterByGenreDirect('Drama')">
+<i class="bi bi-masks"></i>
+<h6 class="fw-bold mb-0">Drama</h6>
+<span class="text-muted" style="font-size: 0.75rem;">210+ Titles</span>
+</div>
+</div>
+<div class="col-6 col-md-4 col-lg-2">
+<div class="genre-card" onclick="filterByGenreDirect('Comedy')">
+<i class="bi bi-emoji-laughing"></i>
+<h6 class="fw-bold mb-0">Comedy</h6>
+<span class="text-muted" style="font-size: 0.75rem;">120+ Titles</span>
+</div>
+</div>
+<div class="col-6 col-md-4 col-lg-2">
+<div class="genre-card" onclick="filterByGenreDirect('Thriller')">
+<i class="bi bi-eye"></i>
+<h6 class="fw-bold mb-0">Thriller</h6>
+<span class="text-muted" style="font-size: 0.75rem;">88+ Titles</span>
+</div>
+</div>
+<div class="col-6 col-md-4 col-lg-2">
+<div class="genre-card" onclick="filterByGenreDirect('Animation')">
+<i class="bi bi-palette"></i>
+<h6 class="fw-bold mb-0">Animation</h6>
+<span class="text-muted" style="font-size: 0.75rem;">64+ Titles</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trending Movies Section -->
+<section class="py-5">
+<div class="container">
+<div class="d-flex align-items-center justify-content-between mb-4">
+<div class="d-flex align-items-center gap-2">
+<div class="p-2 rounded-3" style="background: rgba(239,68,68,0.15); color: #EF4444;"><i class="bi bi-fire fs-5"></i></div>
+<div>
+<h2 class="h3 fw-bold mb-0">Trending Movies</h2>
+<p class="text-muted small mb-0">What audiences around the globe are watching right now</p>
+</div>
+</div>
+<button class="btn btn-sm btn-outline-glow" onclick="switchPage('explore')">See All</button>
+</div>
+<div class="row g-4" id="homeTrendingGrid">
+<!-- Populated by JavaScript -->
+</div>
+</div>
+</section>
+<!-- Recommended For You Section -->
+<section class="py-5" style="background: var(--bg-secondary);">
+<div class="container">
+<div class="d-flex align-items-center justify-content-between mb-4">
+<div class="d-flex align-items-center gap-2">
+<div class="p-2 rounded-3" style="background: rgba(139,92,246,0.15); color: var(--accent-purple);"><i class="bi bi-stars fs-5"></i></div>
+<div>
+<h2 class="h3 fw-bold mb-0">Recommended For You</h2>
+<p class="text-muted small mb-0">Curated algorithms matching high affinity scores</p>
+</div>
+</div>
+<button class="btn btn-sm btn-gradient" onclick="switchPage('recs')">Deep Recommendations</button>
+</div>
+<div class="row g-4" id="homeRecommendedGrid">
+<!-- Populated by JavaScript -->
+</div>
+</div>
+</section>
+<!-- Top Rated Section -->
+<section class="py-5">
+<div class="container">
+<div class="d-flex align-items-center justify-content-between mb-4">
+<div class="d-flex align-items-center gap-2">
+<div class="p-2 rounded-3" style="background: rgba(251,191,36,0.15); color: #FBBF24;"><i class="bi bi-trophy fs-5"></i></div>
+<div>
+<h2 class="h3 fw-bold mb-0">All-Time Top Rated</h2>
+<p class="text-muted small mb-0">Critically acclaimed masterworks with 8.5+ ratings</p>
+</div>
+</div>
+<button class="btn btn-sm btn-outline-glow" onclick="switchPage('explore')">Explore Library</button>
+</div>
+<div class="row g-4" id="homeTopRatedGrid">
+<!-- Populated by JavaScript -->
+</div>
+</div>
+</section>
+</div>
+<!-- ========================================== -->
+<!-- PAGE 2: EXPLORE MOVIES (explore.html)      -->
+<!-- ========================================== -->
+<div class="page-view" id="page-explore">
+<div class="container py-4">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+<div>
+<h1 class="h2 fw-bold text-white mb-1">Explore Movies</h1>
+<p class="text-muted small mb-0">Search and filter through 1,000+ curated world cinema titles</p>
+</div>
+<div class="d-flex align-items-center gap-2">
+<span class="text-muted small">Showing <span id="exploreResultsCount">8</span> titles</span>
+</div>
+</div>
+<!-- Filters Bar -->
+<div class="glass-card p-3 p-md-4 mb-4">
+<div class="row g-3">
+<div class="col-12 col-md-4">
+<label class="form-label small text-muted">Search by Title / Keywords</label>
+<div class="input-group">
+<span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-search"></i></span>
+<input class="form-control form-control-dark" id="exploreSearchInput" onkeyup="applyFilters()" placeholder="Title (e.g. Oppenheimer, Dune)..." type="text"/>
+</div>
+</div>
+<div class="col-6 col-md-2">
+<label class="form-label small text-muted">Genre</label>
+<select class="form-select form-select-dark" id="filterGenre" onchange="applyFilters()">
+<option value="All">All Genres</option>
+<option value="Action">Action</option>
+<option value="Sci-Fi">Sci-Fi</option>
+<option value="Drama">Drama</option>
+<option value="Thriller">Thriller</option>
+<option value="Comedy">Comedy</option>
+<option value="Animation">Animation</option>
+</select>
+</div>
+<div class="col-6 col-md-2">
+<label class="form-label small text-muted">Release Year</label>
+<select class="form-select form-select-dark" id="filterYear" onchange="applyFilters()">
+<option value="All">All Years</option>
+<option value="2024">2024</option>
+<option value="2023">2023</option>
+<option value="2020-2022">2020 - 2022</option>
+<option value="2010-2019">2010 - 2019</option>
+<option value="Classic">Pre-2010</option>
+</select>
+</div>
+<div class="col-6 col-md-2">
+<label class="form-label small text-muted">Minimum Rating</label>
+<select class="form-select form-select-dark" id="filterRating" onchange="applyFilters()">
+<option value="0">Any Rating</option>
+<option value="8.5">⭐ 8.5+ Top Rated</option>
+<option value="8.0">⭐ 8.0+ Great</option>
+<option value="7.5">⭐ 7.5+ Good</option>
+</select>
+</div>
+<div class="col-6 col-md-2">
+<label class="form-label small text-muted">Sort By</label>
+<select class="form-select form-select-dark" id="filterSort" onchange="applyFilters()">
+<option value="popularity">Most Popular</option>
+<option value="rating">Highest Rated</option>
+<option value="newest">Release Date</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Movie Grid -->
+<div class="row g-4" id="exploreMovieGrid">
+<!-- Rendered via JS -->
+</div>
+<!-- Pagination -->
+<nav class="mt-5 d-flex justify-content-center">
+<ul class="pagination pagination-dark gap-2">
+<li class="page-item disabled"><a class="page-link bg-dark text-muted border-secondary rounded-3" href="#"><i class="bi bi-chevron-left"></i></a></li>
+<li class="page-item active"><a class="page-link btn-gradient border-0 rounded-3 text-white" href="#">1</a></li>
+<li class="page-item"><a class="page-link bg-dark text-white border-secondary rounded-3" href="#">2</a></li>
+<li class="page-item"><a class="page-link bg-dark text-white border-secondary rounded-3" href="#">3</a></li>
+<li class="page-item"><a class="page-link bg-dark text-white border-secondary rounded-3" href="#"><i class="bi bi-chevron-right"></i></a></li>
+</ul>
+</nav>
+</div>
+</div>
+<!-- ========================================== -->
+<!-- PAGE 3: MOVIE DETAILS (movie-details.html) -->
+<!-- ========================================== -->
+<div class="page-view" id="page-details">
+<!-- Backdrop Banner -->
+<div id="detailBackdrop" style="min-height: 400px; background: linear-gradient(to bottom, rgba(11,15,25,0.2), var(--bg-primary)), url('https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&amp;w=1600&amp;auto=format&amp;fit=crop') center/cover no-repeat; position: relative;">
+<div class="container py-4">
+<button class="btn btn-sm btn-outline-glow mb-4" onclick="switchPage('explore')">
+<i class="bi bi-arrow-left me-1"></i> Back to Explore
+        </button>
+</div>
+</div>
+<div class="container" style="margin-top: -180px; position: relative; z-index: 3;">
+<div class="row g-4">
+<!-- Left: Poster Column -->
+<div class="col-lg-4 col-md-5">
+<div class="glass-card p-2 position-sticky" style="top: 90px;">
+<img alt="Movie Poster" class="img-fluid rounded-3 w-100" id="detailPoster" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" style="aspect-ratio: 2/3; object-fit: cover;"/>
+<div class="p-3 d-grid gap-2">
+<button class="btn btn-gradient btn-lg" onclick="openTrailerModal()">
+<i class="bi bi-play-fill fs-5 me-1"></i> Watch Official Trailer
+              </button>
+<button class="btn btn-outline-glow" id="detailWatchlistBtn" onclick="toggleDetailsWatchlist()">
+<i class="bi bi-bookmark-plus me-1"></i> Add to My Watchlist
+              </button>
+</div>
+</div>
+</div>
+<!-- Right: Movie Detailed Specifications -->
+<div class="col-lg-8 col-md-7">
+<div class="glass-card p-4 p-md-5 mb-4">
+<div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+<span class="match-badge" id="detailMatch">98% Recommendation Match</span>
+<span class="rating-badge"><i class="bi bi-star-fill"></i> <span id="detailRating">8.8</span>/10 IMDb</span>
+<span class="badge bg-secondary" id="detailYear">2014</span>
+<span class="badge bg-dark border border-secondary" id="detailDuration">2h 49m</span>
+</div>
+<h1 class="display-5 fw-bold text-white mb-2" id="detailTitle">Interstellar</h1>
+<p class="text-cyan mb-3 font-monospace" id="detailTagline">"Mankind was born on Earth. It was never meant to die here."</p>
+<div class="d-flex flex-wrap gap-2 mb-4" id="detailGenreBadges">
+<span class="genre-tag">Sci-Fi</span>
+<span class="genre-tag">Adventure</span>
+<span class="genre-tag">Drama</span>
+</div>
+<h5 class="fw-bold text-white mb-2">Overview</h5>
+<p class="text-light opacity-75 mb-4 leading-relaxed" id="detailOverview">
+              When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to pilot a spacecraft, along with a team of researchers, to find a new planet for humans through a newly discovered wormhole near Saturn.
+            </p>
+<div class="row g-3 mb-4 pb-3 border-bottom border-secondary">
+<div class="col-6 col-sm-4">
+<span class="text-muted d-block small">Director</span>
+<strong class="text-white" id="detailDirector">Christopher Nolan</strong>
+</div>
+<div class="col-6 col-sm-4">
+<span class="text-muted d-block small">Original Language</span>
+<strong class="text-white" id="detailLanguage">English (Dolby Atmos)</strong>
+</div>
+<div class="col-6 col-sm-4">
+<span class="text-muted d-block small">Budget / Box Office</span>
+<strong class="text-white">$165M / $773M</strong>
+</div>
+</div>
+<h5 class="fw-bold text-white mb-3">Top Billed Cast</h5>
+<div class="row g-2 mb-4" id="detailCastList">
+<div class="col-6 col-sm-3 text-center">
+<div class="p-2 rounded-3 bg-dark border border-secondary">
+<div class="fw-bold text-sm text-truncate">Matthew McConaughey</div>
+<small class="text-muted text-xs">Cooper</small>
+</div>
+</div>
+<div class="col-6 col-sm-3 text-center">
+<div class="p-2 rounded-3 bg-dark border border-secondary">
+<div class="fw-bold text-sm text-truncate">Anne Hathaway</div>
+<small class="text-muted text-xs">Brand</small>
+</div>
+</div>
+<div class="col-6 col-sm-3 text-center">
+<div class="p-2 rounded-3 bg-dark border border-secondary">
+<div class="fw-bold text-sm text-truncate">Jessica Chastain</div>
+<small class="text-muted text-xs">Murph</small>
+</div>
+</div>
+<div class="col-6 col-sm-3 text-center">
+<div class="p-2 rounded-3 bg-dark border border-secondary">
+<div class="fw-bold text-sm text-truncate">Michael Caine</div>
+<small class="text-muted text-xs">Professor Brand</small>
+</div>
+</div>
+</div>
+<!-- User Reviews / Feedback Section -->
+<div class="mt-4 pt-3 border-top border-secondary">
+<div class="d-flex align-items-center justify-content-between mb-3">
+<h5 class="fw-bold text-white mb-0">Community Reviews &amp; Sentiment</h5>
+<button class="btn btn-sm btn-outline-glow" onclick="alert('Review submission modal opened for college demo')">+ Write Review</button>
+</div>
+<div class="glass-card p-3 mb-2">
+<div class="d-flex justify-content-between align-items-center mb-1">
+<div class="d-flex align-items-center gap-2">
+<div class="rounded-circle bg-purple px-2 py-1 text-xs fw-bold" style="background:#8B5CF6">AR</div>
+<span class="fw-bold text-sm">Alex Rivera</span>
+<span class="badge bg-success-subtle text-success small">Verified CineMatch Critic</span>
+</div>
+<span class="text-warning small"><i class="bi bi-star-fill"></i> 10/10</span>
+</div>
+<p class="text-light opacity-75 small mb-0">
+                  "An unparalleled emotional and scientific journey. Zimmer's score paired with gravitational time dilation makes this one of Nolan's finest creations."
+                </p>
+</div>
+</div>
+</div>
+<!-- Similar Movies / Deep Recs related to this movie -->
+<div class="mb-5">
+<h4 class="fw-bold text-white mb-3"><i class="bi bi-diagram-3 me-2 text-cyan"></i>Similar Movies You Might Like</h4>
+<div class="row g-3" id="detailSimilarGrid">
+<!-- Rendered via JS -->
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- =================================================== -->
+<!-- PAGE 4: RECOMMENDATIONS DASHBOARD (recommendations.html) -->
+<!-- =================================================== -->
+<div class="page-view" id="page-recs">
+<div class="container py-4">
+<!-- Recommendation Banner Header -->
+<div class="glass-card p-4 p-md-5 mb-5 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(34, 211, 238, 0.1)), #141A29;">
+<div class="row align-items-center">
+<div class="col-lg-8">
+<span class="badge px-3 py-1 rounded-pill mb-2" style="background: rgba(34, 211, 238, 0.2); color: var(--accent-cyan); border: 1px solid var(--accent-cyan);">
+<i class="bi bi-cpu me-1"></i> Content-Based &amp; Collaborative Filtering
+            </span>
+<h1 class="display-5 fw-bold text-white mb-2">Movies Picked Just For You</h1>
+<p class="text-light opacity-75 mb-3" style="max-width: 600px;">
+              Discover your next favourite cinematic obsession. Our recommendation algorithm calculates similarity vectors across your favorite genres, director traits, and rating metrics.
+            </p>
+<div class="d-flex flex-wrap gap-2">
+<span class="badge bg-dark border border-secondary py-2 px-3 text-sm"><i class="bi bi-check2-circle text-success me-1"></i> Profile: Sci-Fi &amp; Psychological Thriller Lover</span>
+<span class="badge bg-dark border border-secondary py-2 px-3 text-sm"><i class="bi bi-clock-history text-info me-1"></i> 18 Movies Evaluated</span>
+</div>
+</div>
+<div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+<div class="p-3 rounded-4 glass-card d-inline-block text-start" style="min-width: 240px;">
+<small class="text-muted d-block mb-1">CineMatch Algorithm</small>
+<div class="h4 text-cyan fw-bold mb-1">Cosine Similarity</div>
+<div class="progress" style="height: 6px;">
+<div class="progress-bar bg-info" role="progressbar" style="width: 94%"></div>
+</div>
+<small class="text-muted mt-2 d-block">Confidence Score: 94.6%</small>
+</div>
+</div>
+</div>
+</div>
+<!-- Recommendation Section 1: Because You Watched Interstellar -->
+<div class="mb-5">
+<div class="d-flex align-items-center justify-content-between mb-3">
+<div>
+<h3 class="h4 fw-bold text-white mb-1"><i class="bi bi-clock-history me-2 text-purple" style="color:var(--accent-purple)"></i>Because You Watched "Interstellar"</h3>
+<p class="text-muted small mb-0">High affinity score based on cerebral sci-fi themes &amp; space exploration</p>
+</div>
+<span class="badge bg-purple" style="background:#8B5CF6">97% Match Average</span>
+</div>
+<div class="row g-4" id="recSectionWatched">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Recommendation Section 2: Based on Your Favourite Genre (Sci-Fi / Thriller) -->
+<div class="mb-5">
+<div class="d-flex align-items-center justify-content-between mb-3">
+<div>
+<h3 class="h4 fw-bold text-white mb-1"><i class="bi bi-bullseye me-2 text-cyan"></i>Based on Your Favourite Genre: Sci-Fi &amp; Thriller</h3>
+<p class="text-muted small mb-0">Top ranked titles with high plot complexity and world-building</p>
+</div>
+<span class="badge bg-info-subtle text-info border border-info">Algorithm Weighted</span>
+</div>
+<div class="row g-4" id="recSectionGenre">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Recommendation Section 3: Trending Picks in Your Network -->
+<div class="mb-5">
+<div class="d-flex align-items-center justify-content-between mb-3">
+<div>
+<h3 class="h4 fw-bold text-white mb-1"><i class="bi bi-graph-up-arrow me-2 text-warning"></i>Trending High-Match Picks</h3>
+<p class="text-muted small mb-0">Popular community picks with over 90% positive recommendation feedback</p>
+</div>
+</div>
+<div class="row g-4" id="recSectionTrending">
+<!-- Populated by JS -->
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================== -->
+<!-- PAGE 5: LOGIN PAGE (login.html)            -->
+<!-- ========================================== -->
+<div class="page-view" id="page-login">
+<div class="container py-5">
+<div class="row justify-content-center my-4">
+<div class="col-md-6 col-lg-5">
+<div class="glass-card p-4 p-md-5">
+<div class="text-center mb-4">
+<a class="brand-logo justify-content-center mb-2" href="javascript:void(0)">
+<span class="logo-icon"><i class="bi bi-film"></i></span>
+<span class="gradient-text">Cine<span style="color:#8B5CF6">Match</span></span>
+</a>
+<h2 class="h4 fw-bold text-white mb-1">Welcome Back</h2>
+<p class="text-muted small">Sign in to sync your recommendations &amp; watchlist</p>
+</div>
+<form onsubmit="handleAuthSubmit(event, 'login')">
+<div class="mb-3">
+<label class="form-label small text-muted">Email Address</label>
+<div class="input-group">
+<span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-envelope"></i></span>
+<input class="form-control form-control-dark" placeholder="student@college.edu" required="" type="email" value="alex.cinema@cinematch.io"/>
+</div>
+</div>
+<div class="mb-3">
+<div class="d-flex justify-content-between align-items-center mb-1">
+<label class="form-label small text-muted mb-0">Password</label>
+<a class="text-cyan small text-decoration-none" href="javascript:void(0)" onclick="alert('Password reset link will be sent to registered email.')">Forgot password?</a>
+</div>
+<div class="input-group">
+<span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-lock"></i></span>
+<input class="form-control form-control-dark" placeholder="••••••••" required="" type="password" value="cinematch2025"/>
+</div>
+</div>
+<div class="mb-4 form-check">
+<input checked="" class="form-check-input bg-dark border-secondary" id="rememberMe" type="checkbox"/>
+<label class="form-check-label text-muted small" for="rememberMe">Remember my session for 30 days</label>
+</div>
+<button class="btn btn-gradient w-100 py-2 mb-3" type="submit">
+<i class="bi bi-box-arrow-in-right me-1"></i> Sign In to CineMatch
+              </button>
+<div class="text-center">
+<span class="text-muted small">Don't have an account? </span>
+<a class="text-cyan small fw-bold text-decoration-none" href="javascript:void(0)" onclick="switchPage('register')">Create an account</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================== -->
+<!-- PAGE 6: REGISTER PAGE (register.html)      -->
+<!-- ========================================== -->
+<div class="page-view" id="page-register">
+<div class="container py-5">
+<div class="row justify-content-center">
+<div class="col-md-8 col-lg-6">
+<div class="glass-card p-4 p-md-5">
+<div class="text-center mb-4">
+<a class="brand-logo justify-content-center mb-2" href="javascript:void(0)">
+<span class="logo-icon"><i class="bi bi-film"></i></span>
+<span class="gradient-text">Cine<span style="color:#8B5CF6">Match</span></span>
+</a>
+<h2 class="h4 fw-bold text-white mb-1">Create Your Free Account</h2>
+<p class="text-muted small">Train your recommendation engine right from day one</p>
+</div>
+<form onsubmit="handleAuthSubmit(event, 'register')">
+<div class="row g-3 mb-3">
+<div class="col-sm-6">
+<label class="form-label small text-muted">Full Name</label>
+<input class="form-control form-control-dark" placeholder="John Doe" required="" type="text"/>
+</div>
+<div class="col-sm-6">
+<label class="form-label small text-muted">Email Address</label>
+<input class="form-control form-control-dark" placeholder="name@domain.com" required="" type="email"/>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-sm-6">
+<label class="form-label small text-muted">Password</label>
+<input class="form-control form-control-dark" placeholder="At least 8 chars" required="" type="password"/>
+</div>
+<div class="col-sm-6">
+<label class="form-label small text-muted">Confirm Password</label>
+<input class="form-control form-control-dark" placeholder="Repeat password" required="" type="password"/>
+</div>
+</div>
+<!-- Select Favourite Genres (Essential for Cold Start Problem in Rec Systems) -->
+<div class="mb-4">
+<label class="form-label small text-muted d-block mb-2">
+                  Select 3+ Favourite Genres <span class="text-cyan small">(Helps kickstart AI model)</span>
+</label>
+<div class="d-flex flex-wrap gap-2">
+<input autocomplete="off" checked="" class="btn-check" id="reg-scifi" type="checkbox"/>
+<label class="btn btn-outline-secondary btn-sm rounded-pill text-white" for="reg-scifi">🚀 Sci-Fi</label>
+<input autocomplete="off" checked="" class="btn-check" id="reg-action" type="checkbox"/>
+<label class="btn btn-outline-secondary btn-sm rounded-pill text-white" for="reg-action">💥 Action</label>
+<input autocomplete="off" checked="" class="btn-check" id="reg-drama" type="checkbox"/>
+<label class="btn btn-outline-secondary btn-sm rounded-pill text-white" for="reg-drama">🎭 Drama</label>
+<input autocomplete="off" class="btn-check" id="reg-comedy" type="checkbox"/>
+<label class="btn btn-outline-secondary btn-sm rounded-pill text-white" for="reg-comedy">😂 Comedy</label>
+<input autocomplete="off" class="btn-check" id="reg-thriller" type="checkbox"/>
+<label class="btn btn-outline-secondary btn-sm rounded-pill text-white" for="reg-thriller">🕵️ Thriller</label>
+<input autocomplete="off" class="btn-check" id="reg-animation" type="checkbox"/>
+<label class="btn btn-outline-secondary btn-sm rounded-pill text-white" for="reg-animation">🎨 Animation</label>
+</div>
+</div>
+<button class="btn btn-gradient w-100 py-2 mb-3" type="submit">
+<i class="bi bi-person-plus me-1"></i> Register &amp; Initialize Engine
+              </button>
+<div class="text-center">
+<span class="text-muted small">Already a member? </span>
+<a class="text-cyan small fw-bold text-decoration-none" href="javascript:void(0)" onclick="switchPage('login')">Sign In</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================== -->
+<!-- PAGE 7: WATCHLIST (watchlist.html)         -->
+<!-- ========================================== -->
+<div class="page-view" id="page-watchlist">
+<div class="container py-4">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+<div>
+<h1 class="h2 fw-bold text-white mb-1"><i class="bi bi-bookmark-heart text-danger me-2"></i>My Watchlist</h1>
+<p class="text-muted small mb-0">Your saved movies ready for movie night streaming</p>
+</div>
+<div class="d-flex gap-2">
+<button class="btn btn-outline-glow btn-sm" onclick="clearWatchlist()">
+<i class="bi bi-trash3 me-1"></i>Clear Watchlist
+          </button>
+<button class="btn btn-gradient btn-sm" onclick="switchPage('explore')">
+<i class="bi bi-plus-lg me-1"></i>Add More Movies
+          </button>
+</div>
+</div>
+<!-- Watchlist Movie Grid Container -->
+<div class="row g-4" id="watchlistGrid">
+<!-- Rendered via JS -->
+</div>
+<!-- Empty State Indicator (Hidden by default unless empty) -->
+<div class="empty-state d-none my-5" id="watchlistEmptyState">
+<i class="bi bi-camera-reels text-secondary display-1 d-block mb-3"></i>
+<h3 class="fw-bold text-white">Your Watchlist is Empty</h3>
+<p class="text-muted mb-4" style="max-width: 450px; margin: 0 auto;">
+          Looks like you haven't saved any movies yet. Explore trending blockbusters and hit the heart icon to save titles!
+        </p>
+<button class="btn btn-gradient px-4 py-2" onclick="switchPage('explore')">
+<i class="bi bi-compass me-1"></i> Browse Movies Now
+        </button>
+</div>
+</div>
+</div>
+<!-- ========================================== -->
+<!-- PAGE 8: ABOUT US (about.html)              -->
+<!-- ========================================== -->
+<div class="page-view" id="page-about">
+<div class="container py-5">
+<!-- Intro Section -->
+<div class="row align-items-center mb-5 pb-4 border-bottom border-secondary">
+<div class="col-lg-6 mb-4 mb-lg-0">
+<span class="badge px-3 py-1 rounded-pill mb-3" style="background: rgba(139, 92, 246, 0.2); color: var(--accent-cyan); border: 1px solid var(--accent-purple);">
+            Academic Project Documentation
+          </span>
+<h1 class="display-5 fw-bold text-white mb-3">About CineMatch System</h1>
+<p class="text-light opacity-75 lead mb-3">
+            An intelligent, end-to-end movie discovery and personalized recommendation framework built to solve movie choice paralysis.
+          </p>
+<p class="text-muted">
+            Modern streaming audiences spend an average of 18 minutes searching for something to watch. CineMatch leverages Machine Learning recommendation models to provide instantaneous, highly accurate cinematic recommendations based on user sentiment, historical affinity, and multidimensional metadata.
+          </p>
+</div>
+<div class="col-lg-6">
+<div class="glass-card p-4">
+<h4 class="fw-bold text-cyan mb-3"><i class="bi bi-bullseye me-2"></i>Project Objectives</h4>
+<ul class="list-unstyled d-grid gap-3 text-muted mb-0">
+<li class="d-flex gap-2">
+<i class="bi bi-check-circle-fill text-success fs-5"></i>
+<div><strong class="text-white">Overcome Cold Start:</strong> Dynamic user onboarding collecting instant preference signals.</div>
+</li>
+<li class="d-flex gap-2">
+<i class="bi bi-check-circle-fill text-success fs-5"></i>
+<div><strong class="text-white">Dual Recommendation Pipeline:</strong> Combines Content-Based Similarity (TF-IDF / Cosine) and Collaborative Filtering.</div>
+</li>
+<li class="d-flex gap-2">
+<i class="bi bi-check-circle-fill text-success fs-5"></i>
+<div><strong class="text-white">Commercial Grade UI:</strong> Intuitive responsive Bootstrap 5 interface mirroring Netflix &amp; IMDb.</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- How Movie Recommendations Work -->
+<div class="mb-5 pb-4 border-bottom border-secondary">
+<h2 class="h3 fw-bold text-center text-white mb-2">How Movie Recommendations Work</h2>
+<p class="text-muted text-center mb-5" style="max-width: 600px; margin: 0 auto;">Our recommendation pipeline converts raw user activity into semantic mathematical vectors</p>
+<div class="row g-4">
+<div class="col-md-4">
+<div class="glass-card p-4 h-100 text-center">
+<div class="rounded-circle d-inline-flex p-3 mb-3" style="background: rgba(139,92,246,0.15); color: var(--accent-purple);">
+<i class="bi bi-database-gear fs-2"></i>
+</div>
+<h5 class="fw-bold text-white mb-2">1. Data Ingestion</h5>
+<p class="text-muted small">
+                Extracts plot summaries, director, cast metadata, user ratings, and tag clouds from structured movie datasets (e.g., MovieLens / TMDB API).
+              </p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="glass-card p-4 h-100 text-center">
+<div class="rounded-circle d-inline-flex p-3 mb-3" style="background: rgba(34,211,238,0.15); color: var(--accent-cyan);">
+<i class="bi bi-cpu fs-2"></i>
+</div>
+<h5 class="fw-bold text-white mb-2">2. Similarity Matrix</h5>
+<p class="text-muted small">
+                Generates vector embeddings for every film. Cosine Similarity calculates distance metrics across genres, directors, and narrative keywords.
+              </p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="glass-card p-4 h-100 text-center">
+<div class="rounded-circle d-inline-flex p-3 mb-3" style="background: rgba(16,185,129,0.15); color: #10B981;">
+<i class="bi bi-trophy fs-2"></i>
+</div>
+<h5 class="fw-bold text-white mb-2">3. Real-Time Ranking</h5>
+<p class="text-muted small">
+                Personalized affinity scores (e.g. 98% Match) are dynamically rendered on the frontend dashboard with interactive sorting.
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Technology Stack -->
+<div class="mb-5 pb-4 border-bottom border-secondary">
+<h2 class="h3 fw-bold text-center text-white mb-4">Technology Stack</h2>
+<div class="row g-3 justify-content-center">
+<div class="col-6 col-md-3">
+<div class="p-3 glass-card text-center">
+<i class="bi bi-filetype-html text-danger fs-1 mb-2 d-block"></i>
+<strong class="d-block text-white">HTML5 &amp; CSS3</strong>
+<small class="text-muted">Modern Semantic Layouts</small>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="p-3 glass-card text-center">
+<i class="bi bi-bootstrap-fill text-purple fs-1 mb-2 d-block" style="color:#8B5CF6"></i>
+<strong class="d-block text-white">Bootstrap 5</strong>
+<small class="text-muted">Grid, Components &amp; Icons</small>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="p-3 glass-card text-center">
+<i class="bi bi-filetype-js text-warning fs-1 mb-2 d-block"></i>
+<strong class="d-block text-white">Vanilla JavaScript</strong>
+<small class="text-muted">Dynamic DOM &amp; State</small>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="p-3 glass-card text-center">
+<i class="bi bi-filetype-py text-info fs-1 mb-2 d-block"></i>
+<strong class="d-block text-white">Python &amp; ML Model</strong>
+<small class="text-muted">Cosine / Scikit-Learn (Backend)</small>
+</div>
+</div>
+</div>
+</div>
+<!-- Team / Project Information Section -->
+<div>
+<h2 class="h3 fw-bold text-center text-white mb-4">College Mini-Project Team</h2>
+<div class="row g-4 justify-content-center">
+<div class="col-md-4">
+<div class="glass-card p-4 text-center">
+<div class="rounded-circle bg-dark border border-secondary d-inline-flex align-items-center justify-content-center mb-3" style="width:70px; height:70px;">
+<i class="bi bi-person-workspace text-cyan fs-2"></i>
+</div>
+<h5 class="fw-bold text-white mb-1">Computer Science &amp; Eng.</h5>
+<p class="text-muted small mb-2">Final Year Mini-Project 2024-2025</p>
+<span class="badge bg-secondary">System Architecture &amp; Frontend</span>
+</div>
+</div>
+<div class="col-md-4">
+<div class="glass-card p-4 text-center">
+<div class="rounded-circle bg-dark border border-secondary d-inline-flex align-items-center justify-content-center mb-3" style="width:70px; height:70px;">
+<i class="bi bi-award text-warning fs-2"></i>
+</div>
+<h5 class="fw-bold text-white mb-1">Academic Guide</h5>
+<p class="text-muted small mb-2">Department of Information Tech.</p>
+<span class="badge bg-secondary">Project Supervision &amp; ML Review</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Trailer Modal -->
+<div aria-hidden="true" class="modal fade" id="trailerModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal-content bg-dark border-secondary">
+<div class="modal-header border-secondary">
+<h5 class="modal-title text-white" id="trailerModalTitle">Movie Trailer Preview</h5>
+<button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body p-0">
+<div class="ratio ratio-16x9">
+<iframe allowfullscreen="" id="trailerFrame" src="https://www.youtube.com/embed/zSWdZVtXT7E" title="Trailer"></iframe>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast Notification for Watchlist Actions -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+<div aria-atomic="true" aria-live="assertive" class="toast align-items-center" id="liveToast" role="alert">
+<div class="d-flex">
+<div class="toast-body d-flex align-items-center gap-2">
+<i class="bi bi-check-circle-fill text-success fs-5"></i>
+<span id="toastMessage">Watchlist updated successfully!</span>
+</div>
+<button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button"></button>
+</div>
+</div>
+</div>
+<!-- Unified Footer (Across all 8 pages) -->
+<footer>
+<div class="container">
+<div class="row g-4 mb-4">
+<div class="col-lg-4 col-md-6">
+<a class="brand-logo mb-3" href="javascript:void(0)" onclick="switchPage('home')">
+<span class="logo-icon"><i class="bi bi-film"></i></span>
+<span class="gradient-text">Cine<span style="color:#8B5CF6">Match</span></span>
+</a>
+<p class="text-muted small mb-3">
+            CineMatch is an intelligent movie recommendation and discovery system crafted for academic project demonstration. Explore movies, personalize ratings, and build custom watchlists.
+          </p>
+<div class="d-flex gap-3 text-secondary fs-5">
+<a href="javascript:void(0)"><i class="bi bi-github"></i></a>
+<a href="javascript:void(0)"><i class="bi bi-twitter-x"></i></a>
+<a href="javascript:void(0)"><i class="bi bi-linkedin"></i></a>
+<a href="javascript:void(0)"><i class="bi bi-youtube"></i></a>
+</div>
+</div>
+<div class="col-6 col-lg-2">
+<h6 class="fw-bold text-white mb-3">Navigation</h6>
+<ul class="list-unstyled d-grid gap-2 small">
+<li><a href="javascript:void(0)" onclick="switchPage('home')">Home</a></li>
+<li><a href="javascript:void(0)" onclick="switchPage('explore')">Explore Movies</a></li>
+<li><a href="javascript:void(0)" onclick="switchPage('recs')">Recommendations</a></li>
+<li><a href="javascript:void(0)" onclick="switchPage('watchlist')">My Watchlist</a></li>
+<li><a href="javascript:void(0)" onclick="switchPage('about')">About Us</a></li>
+</ul>
+</div>
+<div class="col-6 col-lg-2">
+<h6 class="fw-bold text-white mb-3">Genres</h6>
+<ul class="list-unstyled d-grid gap-2 small">
+<li><a href="javascript:void(0)" onclick="filterByGenreDirect('Action')">Action Movies</a></li>
+<li><a href="javascript:void(0)" onclick="filterByGenreDirect('Sci-Fi')">Sci-Fi &amp; Fantasy</a></li>
+<li><a href="javascript:void(0)" onclick="filterByGenreDirect('Drama')">Drama</a></li>
+<li><a href="javascript:void(0)" onclick="filterByGenreDirect('Thriller')">Psychological Thrillers</a></li>
+<li><a href="javascript:void(0)" onclick="filterByGenreDirect('Animation')">Animation</a></li>
+</ul>
+</div>
+<div class="col-lg-4 col-md-6">
+<h6 class="fw-bold text-white mb-3">Project Specs</h6>
+<p class="text-muted small mb-2">Designed using HTML5, CSS3, Bootstrap 5 and Vanilla JS with high performance responsive cinema components.</p>
+<div class="p-3 rounded-3 bg-dark border border-secondary">
+<div class="d-flex justify-content-between text-xs text-muted mb-1">
+<span>Database Sync</span>
+<span class="text-success"><i class="bi bi-circle-fill me-1" style="font-size: 6px;"></i>Ready</span>
+</div>
+<div class="d-flex justify-content-between text-xs text-muted">
+<span>Recommendation Engine</span>
+<span class="text-cyan">Cosine Active</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-top border-secondary d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+<small class="text-muted">© 2025 CineMatch Movie Recommendation System. College Mini-Project.</small>
+<div class="d-flex gap-3 small text-muted">
+<a href="javascript:void(0)">Privacy Policy</a>
+<a href="javascript:void(0)">Terms of Service</a>
+<a href="javascript:void(0)">API Docs</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Bootstrap 5 Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Complete Application Vanilla JavaScript -->
+<script>
+    // Comprehensive Movie Database with Authentic High Quality Posters
+    const movieDatabase = [
+      {
+        id: 1,
+        title: "Interstellar",
+        year: 2014,
+        rating: 8.8,
+        match: "98%",
+        genre: ["Sci-Fi", "Drama"],
+        duration: "2h 49m",
+        director: "Christopher Nolan",
+        tagline: "Mankind was born on Earth. It was never meant to die here.",
+        overview: "When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to pilot a spacecraft to find a new planet for humans through a newly discovered wormhole.",
+        poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=600&auto=format&fit=crop",
+        backdrop: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?q=80&w=1600&auto=format&fit=crop",
+        trending: true,
+        recommended: true,
+        topRated: true
+      },
+      {
+        id: 2,
+        title: "Inception",
+        year: 2010,
+        rating: 8.8,
+        match: "96%",
+        genre: ["Sci-Fi", "Action"],
+        duration: "2h 28m",
+        director: "Christopher Nolan",
+        tagline: "Your mind is the scene of the crime.",
+        overview: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+        poster: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600&auto=format&fit=crop",
+        backdrop: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=1600&auto=format&fit=crop",
+        trending: true,
+        recommended: true,
+        topRated: true
+      },
+      {
+        id: 3,
+        title: "Dune: Part Two",
+        year: 2024,
+        rating: 8.6,
+        match: "95%",
+        genre: ["Sci-Fi", "Action"],
+        duration: "2h 46m",
+        director: "Denis Villeneuve",
+        tagline: "Long live the fighters.",
+        overview: "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
+        poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop",
+        backdrop: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1600&auto=format&fit=crop",
+        trending: true,
+        recommended: true,
+        topRated: true
+      },
+      {
+        id: 4,
+        title: "The Dark Knight",
+        year: 2008,
+        rating: 9.0,
+        match: "94%",
+        genre: ["Action", "Drama"],
+        duration: "2h 32m",
+        director: "Christopher Nolan",
+        tagline: "Welcome to a world without rules.",
+        overview: "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+        poster: "https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=600&auto=format&fit=crop",
+        backdrop: "https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=1600&auto=format&fit=crop",
+        trending: true,
+        recommended: false,
+        topRated: true
+      },
+      {
+        id: 5,
+        title: "Blade Runner 2049",
+        year: 2017,
+        rating: 8.0,
+        match: "93%",
+        genre: ["Sci-Fi", "Thriller"],
+        duration: "2h 44m",
+        director: "Denis Villeneuve",
+        tagline: "The key to the future is finally unearthed.",
+        overview: "Young Blade Runner K's discovery of a long-buried secret leads him to track down former Blade Runner Rick Deckard, who's been missing for thirty years.",
+        poster: "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=600&auto=format&fit=crop",
+        backdrop: "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=1600&auto=format&fit=crop",
+        trending: false,
+        recommended: true,
+        topRated: false
+      },
+      {
+        id: 6,
+        title: "Oppenheimer",
+        year: 2023,
+        rating: 8.9,
+        match: "92%",
+        genre: ["Drama", "Thriller"],
+        duration: "3h 00m",
+        director: "Christopher Nolan",
+        tagline: "The world forever changes.",
+        overview: "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb during World War II.",
+        poster: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=600&auto=format&fit=crop",
+        backdrop: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=1600&auto=format&fit=crop",
+        trending: true,
+        recommended: true,
+        topRated: true
+      },
+      {
+        id: 7,
+        title: "Spider-Man: Across the Spider-Verse",
+        year: 2023,
+        rating: 8.7,
+        match: "91%",
+        genre: ["Animation", "Action"],
+        duration: "2h 20m",
+        director: "Joaquim Dos Santos",
+        tagline: "It's how you wear the mask that matters.",
+        overview: "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People charged with protecting its very existence.",
+        poster: "https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=600&auto=format&fit=crop",
+        backdrop: "https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=1600&auto=format&fit=crop",
+        trending: true,
+        recommended: false,
+        topRated: true
+      },
+      {
+        id: 8,
+        title: "Parasite",
+        year: 2019,
+        rating: 8.5,
+        match: "90%",
+        genre: ["Drama", "Thriller"],
+        duration: "2h 12m",
+        director: "Bong Joon Ho",
+        tagline: "Act like you own the place.",
+        overview: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+        poster: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=600&auto=format&fit=crop",
+        backdrop: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1600&auto=format&fit=crop",
+        trending: false,
+        recommended: true,
+        topRated: true
+      }
+    ];
+
+    // Global User State
+    let watchlist = [1, 2, 6]; // Default populated IDs
+    let currentDetailMovie = movieDatabase[0];
+
+    // Card Renderer Helper Function
+    function renderMovieCard(movie, showMatch = false) {
+      const isSaved = watchlist.includes(movie.id);
+      return `
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="movie-card">
+            <div class="poster-wrap">
+              <img src="${movie.poster}" alt="${movie.title}" loading="lazy">
+              <div class="poster-overlay"></div>
+              
+              <div class="card-badges">
+                <span class="rating-badge"><i class="bi bi-star-fill"></i> ${movie.rating}</span>
+                ${showMatch ? `<span class="match-badge">${movie.match}</span>` : ''}
+                <button class="btn-fav ${isSaved ? 'active' : ''}" title="${isSaved ? 'Remove from Watchlist' : 'Add to Watchlist'}" onclick="toggleWatchlistById(${movie.id}, this)">
+                  <i class="bi ${isSaved ? 'bi-heart-fill' : 'bi-heart'}"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="movie-info">
+              <div>
+                <h5 class="movie-title" title="${movie.title}">${movie.title}</h5>
+                <div class="movie-meta">
+                  <span>${movie.year}</span>
+                  <span>•</span>
+                  <span>${movie.duration}</span>
+                </div>
+                <div class="d-flex flex-wrap gap-1 mb-2">
+                  ${movie.genre.map(g => `<span class="genre-tag">${g}</span>`).join('')}
+                </div>
+              </div>
+              <button class="btn btn-sm btn-outline-glow w-100 mt-2" onclick="viewMovieDetailsById(${movie.id})">
+                <i class="bi bi-info-circle me-1"></i> View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Page Switching Logic
+    function switchPage(pageKey) {
+      // Hide all page views
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active-page'));
+      
+      // Update Tab Bar Active Button
+      document.querySelectorAll('.page-tab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeTabBtn = Array.from(document.querySelectorAll('.page-tab-btn')).find(b => b.getAttribute('onclick')?.includes(pageKey));
+      if (activeTabBtn) activeTabBtn.classList.add('active');
+
+      // Update Top Navbar Active State
+      document.querySelectorAll('.navbar-nav .nav-link').forEach(link => link.classList.remove('active'));
+      const activeNavLink = document.getElementById(`nav-${pageKey}`);
+      if (activeNavLink) activeNavLink.classList.add('active');
+
+      // Show Selected Page View
+      const targetPage = document.getElementById(`page-${pageKey}`);
+      if (targetPage) {
+        targetPage.classList.add('active-page');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Close mobile navbar if open
+      const navCollapse = document.getElementById('cinematchNav');
+      if (navCollapse && navCollapse.classList.contains('show')) {
+        const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+        if (bsCollapse) bsCollapse.hide();
+      }
+
+      // Special triggers upon opening page
+      if (pageKey === 'watchlist') {
+        renderWatchlistPage();
+      }
+    }
+
+    // Watchlist Management
+    function toggleWatchlistById(movieId, buttonEl) {
+      const index = watchlist.indexOf(movieId);
+      let toastMsg = "";
+
+      if (index > -1) {
+        watchlist.splice(index, 1);
+        if (buttonEl) {
+          buttonEl.classList.remove('active');
+          const icon = buttonEl.querySelector('i');
+          if (icon) {
+            icon.className = 'bi bi-heart';
+          }
+        }
+        toastMsg = "Movie removed from your Watchlist";
+      } else {
+        watchlist.push(movieId);
+        if (buttonEl) {
+          buttonEl.classList.add('active');
+          const icon = buttonEl.querySelector('i');
+          if (icon) {
+            icon.className = 'bi bi-heart-fill';
+          }
+        }
+        toastMsg = "Movie added to your Watchlist!";
+      }
+
+      updateWatchlistBadges();
+      showToast(toastMsg);
+
+      // If on watchlist page, re-render immediately
+      if (document.getElementById('page-watchlist').classList.contains('active-page')) {
+        renderWatchlistPage();
+      }
+    }
+
+    function toggleWatchlist(title, btn) {
+      const movie = movieDatabase.find(m => m.title === title);
+      if (movie) toggleWatchlistById(movie.id, btn);
+    }
+
+    function updateWatchlistBadges() {
+      const count = watchlist.length;
+      document.getElementById('watchCountBadge').innerText = count;
+      document.getElementById('navWatchCount').innerText = count;
+    }
+
+    function clearWatchlist() {
+      if (confirm("Are you sure you want to clear your entire watchlist?")) {
+        watchlist = [];
+        updateWatchlistBadges();
+        renderWatchlistPage();
+        showToast("Watchlist cleared.");
+      }
+    }
+
+    function renderWatchlistPage() {
+      const grid = document.getElementById('watchlistGrid');
+      const emptyState = document.getElementById('watchlistEmptyState');
+      
+      if (!grid) return;
+
+      if (watchlist.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove('d-none');
+      } else {
+        emptyState.classList.add('d-none');
+        const savedMovies = movieDatabase.filter(m => watchlist.includes(m.id));
+        grid.innerHTML = savedMovies.map(m => renderMovieCard(m, true)).join('');
+      }
+    }
+
+    // Details View
+    function viewMovieDetailsById(id) {
+      const movie = movieDatabase.find(m => m.id === id);
+      if (movie) {
+        currentDetailMovie = movie;
+        document.getElementById('detailTitle').innerText = movie.title;
+        document.getElementById('detailRating').innerText = movie.rating;
+        document.getElementById('detailYear').innerText = movie.year;
+        document.getElementById('detailDuration').innerText = movie.duration;
+        document.getElementById('detailTagline').innerText = `"${movie.tagline}"`;
+        document.getElementById('detailOverview').innerText = movie.overview;
+        document.getElementById('detailDirector').innerText = movie.director;
+        document.getElementById('detailMatch').innerText = `${movie.match} Recommendation Match`;
+        document.getElementById('detailPoster').src = movie.poster;
+        document.getElementById('detailBackdrop').style.backgroundImage = `linear-gradient(to bottom, rgba(11,15,25,0.4), var(--bg-primary)), url('${movie.backdrop}')`;
+        
+        // Update genre badges
+        const genreContainer = document.getElementById('detailGenreBadges');
+        genreContainer.innerHTML = movie.genre.map(g => `<span class="genre-tag">${g}</span>`).join('');
+
+        // Update Watchlist CTA button in Details
+        const isSaved = watchlist.includes(movie.id);
+        const watchBtn = document.getElementById('detailWatchlistBtn');
+        if (watchBtn) {
+          watchBtn.innerHTML = isSaved ? `<i class="bi bi-check2 me-1 text-success"></i> In Watchlist` : `<i class="bi bi-bookmark-plus me-1"></i> Add to My Watchlist`;
+        }
+
+        // Render Similar
+        const similar = movieDatabase.filter(m => m.id !== movie.id).slice(0, 4);
+        document.getElementById('detailSimilarGrid').innerHTML = similar.map(m => renderMovieCard(m, true)).join('');
+
+        switchPage('details');
+      }
+    }
+
+    function viewMovieDetails(title) {
+      const movie = movieDatabase.find(m => m.title === title);
+      if (movie) viewMovieDetailsById(movie.id);
+    }
+
+    function toggleDetailsWatchlist() {
+      if (currentDetailMovie) {
+        toggleWatchlistById(currentDetailMovie.id, null);
+        const isSaved = watchlist.includes(currentDetailMovie.id);
+        const watchBtn = document.getElementById('detailWatchlistBtn');
+        watchBtn.innerHTML = isSaved ? `<i class="bi bi-check2 me-1 text-success"></i> In Watchlist` : `<i class="bi bi-bookmark-plus me-1"></i> Add to My Watchlist`;
+      }
+    }
+
+    // Modal Trailer
+    function openTrailerModal() {
+      const modal = new bootstrap.Modal(document.getElementById('trailerModal'));
+      document.getElementById('trailerModalTitle').innerText = `${currentDetailMovie.title} - Official Trailer`;
+      modal.show();
+    }
+
+    // Search and Filter Handling
+    function applyFilters() {
+      const query = document.getElementById('exploreSearchInput').value.toLowerCase().trim();
+      const genre = document.getElementById('filterGenre').value;
+      const year = document.getElementById('filterYear').value;
+      const minRating = parseFloat(document.getElementById('filterRating').value) || 0;
+      const sort = document.getElementById('filterSort').value;
+
+      let filtered = movieDatabase.filter(m => {
+        const matchesQuery = m.title.toLowerCase().includes(query) || m.director.toLowerCase().includes(query);
+        const matchesGenre = (genre === 'All') || m.genre.includes(genre);
+        const matchesRating = m.rating >= minRating;
+        
+        let matchesYear = true;
+        if (year === '2024') matchesYear = m.year === 2024;
+        else if (year === '2023') matchesYear = m.year === 2023;
+        else if (year === '2020-2022') matchesYear = m.year >= 2020 && m.year <= 2022;
+        else if (year === '2010-2019') matchesYear = m.year >= 2010 && m.year <= 2019;
+        else if (year === 'Classic') matchesYear = m.year < 2010;
+
+        return matchesQuery && matchesGenre && matchesRating && matchesYear;
+      });
+
+      // Sorting
+      if (sort === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else if (sort === 'newest') {
+        filtered.sort((a, b) => b.year - a.year);
+      }
+
+      const grid = document.getElementById('exploreMovieGrid');
+      const countEl = document.getElementById('exploreResultsCount');
+      if (countEl) countEl.innerText = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <i class="bi bi-search text-secondary display-4 d-block mb-3"></i>
+            <h4 class="text-white">No Movies Found</h4>
+            <p class="text-muted">Try relaxing your search keywords or rating filter.</p>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = filtered.map(m => renderMovieCard(m, false)).join('');
+      }
+    }
+
+    function filterByGenreDirect(genreName) {
+      switchPage('explore');
+      const select = document.getElementById('filterGenre');
+      if (select) {
+        select.value = genreName;
+        applyFilters();
+      }
+    }
+
+    function handleHeroSearch() {
+      const term = document.getElementById('heroSearchInput').value;
+      if (term) {
+        switchPage('explore');
+        const input = document.getElementById('exploreSearchInput');
+        if (input) {
+          input.value = term;
+          applyFilters();
+        }
+      } else {
+        switchPage('explore');
+      }
+    }
+
+    // Forms / Auth Mock Submission
+    function handleAuthSubmit(e, type) {
+      e.preventDefault();
+      if (type === 'login') {
+        showToast("Signed in as Alex Rivera! Recommendations synchronized.");
+        switchPage('recs');
+      } else {
+        showToast("Registration successful! Personalized preference vector initialized.");
+        switchPage('recs');
+      }
+    }
+
+    // Toast Trigger
+    function showToast(msg) {
+      const toastEl = document.getElementById('liveToast');
+      document.getElementById('toastMessage').innerText = msg;
+      const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+      toast.show();
+    }
+
+    // Initialize Initial Data Displays
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Populate Home Trending
+      const trending = movieDatabase.filter(m => m.trending);
+      document.getElementById('homeTrendingGrid').innerHTML = trending.map(m => renderMovieCard(m, false)).join('');
+
+      // 2. Populate Home Recommended
+      const recs = movieDatabase.filter(m => m.recommended);
+      document.getElementById('homeRecommendedGrid').innerHTML = recs.map(m => renderMovieCard(m, true)).join('');
+
+      // 3. Populate Home Top Rated
+      const topRated = movieDatabase.filter(m => m.topRated);
+      document.getElementById('homeTopRatedGrid').innerHTML = topRated.map(m => renderMovieCard(m, false)).join('');
+
+      // 4. Populate Explore Grid
+      document.getElementById('exploreMovieGrid').innerHTML = movieDatabase.map(m => renderMovieCard(m, false)).join('');
+
+      // 5. Populate Recommendations Sections
+      document.getElementById('recSectionWatched').innerHTML = movieDatabase.slice(0, 4).map(m => renderMovieCard(m, true)).join('');
+      document.getElementById('recSectionGenre').innerHTML = movieDatabase.slice(2, 6).map(m => renderMovieCard(m, true)).join('');
+      document.getElementById('recSectionTrending').innerHTML = movieDatabase.filter(m => m.rating >= 8.7).map(m => renderMovieCard(m, true)).join('');
+
+      // 6. Update Badges
+      updateWatchlistBadges();
+    });
+  </script>
+</body>
+</html>
+ 
