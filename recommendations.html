@@ -186,6 +186,15 @@
           <option value="8">8+ Rating</option><option value="9">9+ Rating</option>
         </select>
       </div>
+      <div>
+    <label for="userProfile">User Profile</label>
+    <select class="form-select" id="userProfile">
+        <option value="User1">User 1</option>
+        <option value="User2">User 2</option>
+        <option value="User3">User 3</option>
+        <option value="User4">User 4</option>
+    </select>
+</div>
     </div>
 
     <div class="actions">
@@ -253,6 +262,76 @@
     { name: "Pan's Labyrinth", year: 2006, mins: 118, rating: 8.2, language: "spanish", genres: ["drama", "horror"],      moods: ["mysterious", "emotional"], img: "" },
     { name: "The Orphanage",   year: 2007, mins: 100, rating: 7.4, language: "spanish", genres: ["horror", "thriller"],    moods: ["mysterious"],             img: "" }
   ];
+  // Simulated ratings given by different users
+const userRatings = {
+    User1: {
+        "Inception": 5,
+        "Interstellar": 5,
+        "Titanic": 2,
+        "The Dark Knight": 5
+    },
+
+    User2: {
+        "Titanic": 5,
+        "The Notebook": 5,
+        "3 Idiots": 4,
+        "Inception": 2
+    },
+
+    User3: {
+        "Parasite": 5,
+        "Get Out": 4,
+        "The Orphanage": 5,
+        "Interstellar": 3
+    },
+
+    User4: {
+        "3 Idiots": 5,
+        "The Hangover": 5,
+        "Zindagi Na Milegi Dobara": 5,
+        "Titanic": 3
+    }
+};
+  // Calculate similarity between two users
+function calculateSimilarity(user1, user2) {
+    const ratings1 = userRatings[user1];
+    const ratings2 = userRatings[user2];
+
+    let commonMovies = 0;
+    let difference = 0;
+
+    for (let movie in ratings1) {
+        if (ratings2[movie] !== undefined) {
+            difference += Math.abs(ratings1[movie] - ratings2[movie]);
+            commonMovies++;
+        }
+    }
+
+    if (commonMovies === 0) return 0;
+
+    return 1 - (difference / (commonMovies * 4));
+}
+
+// Calculate collaborative filtering score
+function collaborativeScore(movie, selectedUser) {
+    let weightedRating = 0;
+    let totalSimilarity = 0;
+
+    for (let user in userRatings) {
+        if (user === selectedUser) continue;
+
+        const similarity = calculateSimilarity(selectedUser, user);
+
+        if (userRatings[user][movie.name] !== undefined && similarity > 0) {
+            weightedRating += userRatings[user][movie.name] * similarity;
+            totalSimilarity += similarity;
+        }
+    }
+
+    if (totalSimilarity === 0) return null;
+
+    return (weightedRating / totalSimilarity) * 20;
+}
 
   const $ = id => document.getElementById(id);
   const slug = n => n.toLowerCase().replace(/\W+/g, "-");
@@ -278,13 +357,16 @@
     setList(list);
   }
 
-  // Read the preferences from the form
   function prefs() {
-    return {
-      genre: $("genre").value, mood: $("mood").value, language: $("language").value,
-      year: $("year").value, rating: Number($("rating").value)
-    };
-  }
+  return {
+    genre: $("genre").value,
+    mood: $("mood").value,
+    language: $("language").value,
+    year: $("year").value,
+    rating: $("rating").value,
+    user: $("userProfile").value
+  };
+}
 
   // Keep only movies that fit every chosen preference
   function matches(m, p) {
@@ -294,27 +376,92 @@
            (p.year === "all" || m.year >= Number(p.year)) &&
            m.rating >= p.rating;
   }
+  // Improved Movie Recommendation Scoring
+function score(m, p) {
 
-  // Match score (0-99). Replace this with a call to your ML backend if you have one.
-  function score(m, p) {
-    let s = (m.rating / 10) * 60;                       // quality: up to 60
-    let chosen = 0, hit = 0;
-    if (p.genre !== "all")    { chosen++; if (m.genres.includes(p.genre)) hit++; }
-    if (p.mood !== "all")     { chosen++; if (m.moods.includes(p.mood)) hit++; }
-    if (p.language !== "all") { chosen++; if (m.language === p.language) hit++; }
-    s += chosen ? (hit / chosen) * 35 : 25;             // fit to preferences: up to 35
-    if (p.genre !== "all" && m.genres[0] === p.genre) s += 4;   // main genre bonus
-    return Math.min(99, Math.round(s));
-  }
+    // Movie quality score (maximum 50)
+    let s = (m.rating / 10) * 50;
 
-  function reasons(m, p) {
+    let chosen = 0;
+    let hit = 0;
+
+    // Genre matching
+    if (p.genre !== "all") {
+        chosen++;
+        if (m.genres.includes(p.genre)) hit++;
+    }
+
+    // Mood matching
+    if (p.mood !== "all") {
+        chosen++;
+        if (m.moods.includes(p.mood)) hit++;
+    }
+
+    // Language matching
+    if (p.language !== "all") {
+        chosen++;
+        if (m.language === p.language) hit++;
+    }
+
+    // Preference matching score (maximum 40)
+    s += chosen ? (hit / chosen) * 40 : 40;
+
+    // Main genre bonus
+if (p.genre !== "all" && m.genres[0] === p.genre) {
+    s += 10;
+}
+
+// Collaborative filtering score
+const cfScore = collaborativeScore(m, p.user);
+
+if (cfScore !== null) {
+    s = (s * 0.7) + (cfScore * 0.3);
+}
+
+return Math.min(100, Math.round(s));
+
+  
+}
+ 
+
+ // Explain why a movie is recommended
+function reasons(m, p) {
+
     const r = [];
-    if (p.genre !== "all") r.push(cap(p.genre));
-    if (p.mood !== "all") r.push(cap(p.mood));
-    if (p.language !== "all") r.push(cap(p.language));
-    if (m.rating >= 8.5) r.push("Top rated");
+
+    // Genre matching
+    if (p.genre !== "all" && m.genres.includes(p.genre)) {
+        r.push("Genre Match");
+    }
+
+    // Mood matching
+    if (p.mood !== "all" && m.moods.includes(p.mood)) {
+        r.push("Mood Match");
+    }
+
+    // Language matching
+    if (p.language !== "all" && m.language === p.language) {
+        r.push("Language Match");
+    }
+
+    // Rating-based recommendation
+    if (m.rating >= 8.5) {
+        r.push("Top Rated");
+    }
+  // Collaborative filtering explanation
+const cfScore = collaborativeScore(m, p.user);
+
+if (cfScore !== null) {
+    r.push("Liked by Similar Users");
+}
+
+    // Default explanation
+    if (r.length === 0) {
+        r.push("Recommended for You");
+    }
+
     return r;
-  }
+}
 
   function cardHTML(m, p, saved) {
     const poster = m.img ? TMDB + m.img : `https://picsum.photos/seed/${slug(m.name)}/340/510`;
@@ -346,7 +493,7 @@
     const list = movies.filter(m => matches(m, p)).sort((a, b) => score(b, p) - score(a, p));
     const saved = getList();
     $("recommendationContainer").innerHTML = list.map(m => cardHTML(m, p, saved.includes(m.name))).join("");
-    const none = p.genre === "all" && p.mood === "all" && p.language === "all" && p.year === "all" && p.rating === 0;
+    const none = p.genre === "all" && p.mood === "all" && p.language === "all" && p.year === "all" && p.rating === "0";
     $("resultText").textContent = list.length
       ? (none ? "Top-rated picks to start with. Choose your preferences above to narrow them down."
               : list.length + (list.length === 1 ? " movie matches" : " movies match") + " your preferences, best match first.")
@@ -358,9 +505,11 @@
   $("goBtn").addEventListener("click", () => getRecommendations(true));
   $("resetBtn").addEventListener("click", () => {
     ["genre", "mood", "language", "year"].forEach(id => $(id).value = "all");
-    $("rating").value = "0"; getRecommendations(false);
-  });
-  ["genre", "mood", "language", "year", "rating"].forEach(id => $(id).addEventListener("change", () => getRecommendations(false)));
+    $("rating").value = "0";
+    $("userProfile").value = "User1";
+    getRecommendations(false);
+});
+  ["genre", "mood", "language", "year", "rating", "userProfile"].forEach(id => $(id).addEventListener("change", () => getRecommendations(false)));
   $("recommendationContainer").addEventListener("click", e => {
     const b = e.target.closest(".save-btn"); if (b) toggleWatchlist(b.dataset.name, b);
   });
