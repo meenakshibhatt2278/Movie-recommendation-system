@@ -357,13 +357,16 @@ function collaborativeScore(movie, selectedUser) {
     setList(list);
   }
 
-  // Read the preferences from the form
   function prefs() {
-    return {
-      genre: $("genre").value, mood: $("mood").value, language: $("language").value,
-      year: $("year").value, rating: Number($("rating").value)
-    };
-  }
+  return {
+    genre: $("genre").value,
+    mood: $("mood").value,
+    language: $("language").value,
+    year: $("year").value,
+    rating: $("rating").value,
+    user: $("userProfile").value
+  };
+}
 
   // Keep only movies that fit every chosen preference
   function matches(m, p) {
