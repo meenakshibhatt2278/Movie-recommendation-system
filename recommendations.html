@@ -493,7 +493,7 @@ if (cfScore !== null) {
     const list = movies.filter(m => matches(m, p)).sort((a, b) => score(b, p) - score(a, p));
     const saved = getList();
     $("recommendationContainer").innerHTML = list.map(m => cardHTML(m, p, saved.includes(m.name))).join("");
-    const none = p.genre === "all" && p.mood === "all" && p.language === "all" && p.year === "all" && p.rating === 0;
+    const none = p.genre === "all" && p.mood === "all" && p.language === "all" && p.year === "all" && p.rating === "0";
     $("resultText").textContent = list.length
       ? (none ? "Top-rated picks to start with. Choose your preferences above to narrow them down."
               : list.length + (list.length === 1 ? " movie matches" : " movies match") + " your preferences, best match first.")
