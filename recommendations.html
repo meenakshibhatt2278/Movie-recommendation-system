@@ -253,6 +253,36 @@
     { name: "Pan's Labyrinth", year: 2006, mins: 118, rating: 8.2, language: "spanish", genres: ["drama", "horror"],      moods: ["mysterious", "emotional"], img: "" },
     { name: "The Orphanage",   year: 2007, mins: 100, rating: 7.4, language: "spanish", genres: ["horror", "thriller"],    moods: ["mysterious"],             img: "" }
   ];
+  // Simulated ratings given by different users
+const userRatings = {
+    User1: {
+        "Inception": 5,
+        "Interstellar": 5,
+        "Titanic": 2,
+        "The Dark Knight": 5
+    },
+
+    User2: {
+        "Titanic": 5,
+        "The Notebook": 5,
+        "3 Idiots": 4,
+        "Inception": 2
+    },
+
+    User3: {
+        "Parasite": 5,
+        "Get Out": 4,
+        "The Orphanage": 5,
+        "Interstellar": 3
+    },
+
+    User4: {
+        "3 Idiots": 5,
+        "The Hangover": 5,
+        "Zindagi Na Milegi Dobara": 5,
+        "Titanic": 3
+    }
+};
 
   const $ = id => document.getElementById(id);
   const slug = n => n.toLowerCase().replace(/\W+/g, "-");
