@@ -421,7 +421,7 @@ if (cfScore !== null) {
 return Math.min(100, Math.round(s));
 
   
-
+}
  
 
  // Explain why a movie is recommended
@@ -448,6 +448,12 @@ function reasons(m, p) {
     if (m.rating >= 8.5) {
         r.push("Top Rated");
     }
+  // Collaborative filtering explanation
+const cfScore = collaborativeScore(m, p.user);
+
+if (cfScore !== null) {
+    r.push("Liked by Similar Users");
+}
 
     // Default explanation
     if (r.length === 0) {
