@@ -407,12 +407,18 @@ function score(m, p) {
     s += chosen ? (hit / chosen) * 40 : 40;
 
     // Main genre bonus
-    if (p.genre !== "all" && m.genres[0] === p.genre) {
-        s += 10;
-    }
-
-    return Math.min(100, Math.round(s));
+if (p.genre !== "all" && m.genres[0] === p.genre) {
+    s += 10;
 }
+
+// Collaborative filtering score
+const cfScore = collaborativeScore(m, p.user);
+
+if (cfScore !== null) {
+    s = (s * 0.7) + (cfScore * 0.3);
+}
+
+return Math.min(100, Math.round(s));
 
   
 
