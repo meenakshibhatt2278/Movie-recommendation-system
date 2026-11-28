@@ -509,7 +509,7 @@ if (cfScore !== null) {
     $("userProfile").value = "User1";
     getRecommendations(false);
 });
-  ["genre", "mood", "language", "year", "rating"].forEach(id => $(id).addEventListener("change", () => getRecommendations(false)));
+  ["genre", "mood", "language", "year", "rating", "userProfile"].forEach(id => $(id).addEventListener("change", () => getRecommendations(false)));
   $("recommendationContainer").addEventListener("click", e => {
     const b = e.target.closest(".save-btn"); if (b) toggleWatchlist(b.dataset.name, b);
   });
