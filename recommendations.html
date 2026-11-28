@@ -186,6 +186,15 @@
           <option value="8">8+ Rating</option><option value="9">9+ Rating</option>
         </select>
       </div>
+      <div>
+    <label for="userProfile">User Profile</label>
+    <select class="form-select" id="userProfile">
+        <option value="User1">User 1</option>
+        <option value="User2">User 2</option>
+        <option value="User3">User 3</option>
+        <option value="User4">User 4</option>
+    </select>
+</div>
     </div>
 
     <div class="actions">
@@ -283,6 +292,46 @@ const userRatings = {
         "Titanic": 3
     }
 };
+  // Calculate similarity between two users
+function calculateSimilarity(user1, user2) {
+    const ratings1 = userRatings[user1];
+    const ratings2 = userRatings[user2];
+
+    let commonMovies = 0;
+    let difference = 0;
+
+    for (let movie in ratings1) {
+        if (ratings2[movie] !== undefined) {
+            difference += Math.abs(ratings1[movie] - ratings2[movie]);
+            commonMovies++;
+        }
+    }
+
+    if (commonMovies === 0) return 0;
+
+    return 1 - (difference / (commonMovies * 4));
+}
+
+// Calculate collaborative filtering score
+function collaborativeScore(movie, selectedUser) {
+    let weightedRating = 0;
+    let totalSimilarity = 0;
+
+    for (let user in userRatings) {
+        if (user === selectedUser) continue;
+
+        const similarity = calculateSimilarity(selectedUser, user);
+
+        if (userRatings[user][movie.name] !== undefined && similarity > 0) {
+            weightedRating += userRatings[user][movie.name] * similarity;
+            totalSimilarity += similarity;
+        }
+    }
+
+    if (totalSimilarity === 0) return null;
+
+    return (weightedRating / totalSimilarity) * 20;
+}
 
   const $ = id => document.getElementById(id);
   const slug = n => n.toLowerCase().replace(/\W+/g, "-");
