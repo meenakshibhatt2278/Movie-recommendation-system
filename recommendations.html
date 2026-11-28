@@ -294,27 +294,80 @@
            (p.year === "all" || m.year >= Number(p.year)) &&
            m.rating >= p.rating;
   }
+  // Improved Movie Recommendation Scoring
+function score(m, p) {
 
-  // Match score (0-99). Replace this with a call to your ML backend if you have one.
-  function score(m, p) {
-    let s = (m.rating / 10) * 60;                       // quality: up to 60
-    let chosen = 0, hit = 0;
-    if (p.genre !== "all")    { chosen++; if (m.genres.includes(p.genre)) hit++; }
-    if (p.mood !== "all")     { chosen++; if (m.moods.includes(p.mood)) hit++; }
-    if (p.language !== "all") { chosen++; if (m.language === p.language) hit++; }
-    s += chosen ? (hit / chosen) * 35 : 25;             // fit to preferences: up to 35
-    if (p.genre !== "all" && m.genres[0] === p.genre) s += 4;   // main genre bonus
-    return Math.min(99, Math.round(s));
-  }
+    // Movie quality score (maximum 50)
+    let s = (m.rating / 10) * 50;
 
-  function reasons(m, p) {
+    let chosen = 0;
+    let hit = 0;
+
+    // Genre matching
+    if (p.genre !== "all") {
+        chosen++;
+        if (m.genres.includes(p.genre)) hit++;
+    }
+
+    // Mood matching
+    if (p.mood !== "all") {
+        chosen++;
+        if (m.moods.includes(p.mood)) hit++;
+    }
+
+    // Language matching
+    if (p.language !== "all") {
+        chosen++;
+        if (m.language === p.language) hit++;
+    }
+
+    // Preference matching score (maximum 40)
+    s += chosen ? (hit / chosen) * 40 : 40;
+
+    // Main genre bonus
+    if (p.genre !== "all" && m.genres[0] === p.genre) {
+        s += 10;
+    }
+
+    return Math.min(100, Math.round(s));
+}
+
+  
+
+ 
+
+ // Explain why a movie is recommended
+function reasons(m, p) {
+
     const r = [];
-    if (p.genre !== "all") r.push(cap(p.genre));
-    if (p.mood !== "all") r.push(cap(p.mood));
-    if (p.language !== "all") r.push(cap(p.language));
-    if (m.rating >= 8.5) r.push("Top rated");
+
+    // Genre matching
+    if (p.genre !== "all" && m.genres.includes(p.genre)) {
+        r.push("Genre Match");
+    }
+
+    // Mood matching
+    if (p.mood !== "all" && m.moods.includes(p.mood)) {
+        r.push("Mood Match");
+    }
+
+    // Language matching
+    if (p.language !== "all" && m.language === p.language) {
+        r.push("Language Match");
+    }
+
+    // Rating-based recommendation
+    if (m.rating >= 8.5) {
+        r.push("Top Rated");
+    }
+
+    // Default explanation
+    if (r.length === 0) {
+        r.push("Recommended for You");
+    }
+
     return r;
-  }
+}
 
   function cardHTML(m, p, saved) {
     const poster = m.img ? TMDB + m.img : `https://picsum.photos/seed/${slug(m.name)}/340/510`;
